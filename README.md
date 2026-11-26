@@ -21,6 +21,7 @@ reliably and Discord presence to update.
 
 ```
 index.html            page markup
+vercel.json           Vercel static-hosting config (no build step)
 css/style.css         layout, glass UI, glitch + animations, video layers
 js/config.js          Discord ID + video/audio/cursor settings <- start here
 js/discord.js         Lanyard fetch/cache/render
@@ -32,6 +33,23 @@ assets/audio/         put your MP3 files here (01.mp3, 02.mp3, ...)
 assets/avatar.svg     fallback avatar artwork
 assets/favicon.svg    favicon
 ```
+
+## Deploy to Vercel
+
+The repo is ready for Vercel — `vercel.json` sets the framework preset to
+**Other**, the output directory to the repository root, and skips the build
+step. Import `Lezyy001/Lezyyy` in Vercel and accept the defaults; every push to
+`main` creates a new deployment.
+
+If you configure the project manually instead, use:
+
+- Framework Preset: **Other**
+- Build Command: **empty** (override enabled, leave blank)
+- Output Directory: **`.`** (the repository root)
+- Root Directory: **leave empty**
+
+There is no `package.json`, install step, or build command. The video and audio
+are served as static files with range requests supported by Vercel's CDN.
 
 ## Make it yours
 
