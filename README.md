@@ -1,0 +1,160 @@
+# lzyyy — bio page
+
+A single-page personal bio site with a dark, snowy, blue-hour mood: glitch name,
+quote, location, live Discord presence, social links, view counter, music player
+UI, optional full-screen video, and snow. No build step, no frameworks, no
+external JS libraries.
+
+## Run it
+
+Open `index.html` in a browser, or serve the folder:
+
+```powershell
+python -m http.server 8123
+# http://127.0.0.1:8123
+```
+
+Use a local server (not `file://`) if you want the background video to autoplay
+reliably and Discord presence to update.
+
+## Files
+
+```
+index.html            page markup
+css/style.css         layout, glass UI, glitch + animations, video layers
+js/config.js          Discord ID + video/audio/cursor settings <- start here
+js/discord.js         Lanyard fetch/cache/render
+js/main.js            snow canvas, parallax, video, player, glitch, avatar fallback
+js/cursor.js          spring-based cursor trail canvas
+assets/background.svg full-screen fallback artwork / poster
+assets/background.mp4 demo looping background video (replace with your own)
+assets/audio/         put your MP3 files here (01.mp3, 02.mp3, ...)
+assets/avatar.svg     fallback avatar artwork
+assets/favicon.svg    favicon
+```
+
+## Make it yours
+
+- **Name** — in `index.html`, change the `<h1>` text, its `data-text` (the glitch
+  layers) and `aria-label` to match. The chromatic glitch fires periodically via
+  JS; set `glitchName: false` in `js/config.js` to turn it off.
+- **Quote** — edit the `.bio` paragraph. The `<br class="bio__br">` is hidden on
+  phones, so the text reflows on small screens.
+- **Location** — the `.pill` text (default: Cambodia).
+- **Socials** — replace the `href` on each `.social` link. Add or remove links by
+  copying a block; `data-brand` picks the hover colour
+  (`tiktok`, `discord`, `roblox`, `facebook`).
+- **Music player** — drop MP3s in `assets/audio/` (e.g. `01.mp3`, `02.mp3`,
+  `03.mp3`) and list them under `audio.tracks` in `js/config.js`. Each entry
+  takes `title` and `src`; `duration` is only a fallback before metadata loads.
+  The `src` must match your filename exactly — for names with spaces, use `%20`
+  (the included track uses `assets/audio/01.mp3`). Play/pause, seeking, time,
+  volume, and looping all use the real audio element — the current track repeats
+  forever by default. Set `audio.loop: false` to advance through tracks instead.
+  Use the speaker button and slider in the player to mute or change volume;
+  `audio.volume` sets the starting level (0–1). A missing file is skipped, and
+  the player only falls back to the silent demo if every track fails. Set
+  `audio.enabled: false` to force the demo.
+- **Artwork** — the player art uses `assets/photo1.jpg` and the avatar falls back
+  to `assets/avatar.svg`. Replace either file directly; no separate background
+  image is needed. The background falls back to a dark CSS gradient.
+
+## Background video
+
+A ~28-second loop is already included at `assets/background.mp4`: 1920×1080,
+30 fps, H.264 (8-bit `yuv420p`), no audio, ~7.5 MB, with the MP4 index at the
+front so it starts streaming quickly. These settings also play on phones
+(iOS Safari included).
+
+To replace it:
+
+1. Save your video as `assets/background.mp4` using the same settings — H.264
+   MP4 (not HEVC/H.265 or 10-bit), 1080p30, muted/no audio — or give it any name
+   and set `video.src` in `js/config.js`. HEVC/10-bit videos often play on a PC
+   but fail on mobile Safari, leaving only the dark fallback background.
+2. Keep `video.enabled: true` and `video.loop: true` so it restarts forever.
+   Set `enabled: false` to show only the dark gradient.
+3. Reload. The video fades in over the dark CSS gradient. A scrim keeps text
+   readable.
+
+If a file is missing or cannot play, the page silently falls back to that
+gradient — it never shows a broken video box. The video plays even when the OS requests
+reduced motion; set `video.respectReducedMotion: true` in `js/config.js` if you
+want it hidden instead.
+
+## Live Discord presence
+
+The card is wired to [Lanyard](https://lanyard.rest) — read-only, so there is no
+bot token and nothing secret in the page.
+
+Setup:
+
+1. Join the Lanyard Discord server: **https://discord.gg/lanyard**
+2. In Discord, enable **Settings → Privacy & Safety → Activity Status**.
+3. Your ID (`851394080130203678`) is already set in `js/config.js` under
+   `discord.userId`. To use another account, enable Developer Mode and
+   right-click your name → Copy User ID, then paste it there.
+4. Reload. The card now shows your real avatar, display name, online status dot,
+   custom status / activity / Spotify track, public badges, and primary guild tag.
+
+Data refreshes every 15 seconds (`discord.pollSeconds`, with a cache-busting
+query) and the last successful result is cached in `localStorage`, so the card
+still shows something while offline. The server tag starts hidden and only
+appears once real Lanyard data arrives, so a stale tag never flashes. Before you
+join Lanyard the API returns `user_not_monitored`; the console prints the fix.
+
+Both avatars (the big one and the one in the presence card) now sync to your
+Discord avatar, link to `https://discord.com/users/851394080130203678`, and show
+your equipped decoration. The animated decoration is loaded from Discord's
+collectibles CDN with a static PNG fallback; `assets/avatar.svg` is used if the
+Discord avatar cannot load or presence is unavailable. Set
+`discord.showAvatarDecoration: false` in `js/config.js` if you prefer no ring.
+
+Other card options in `js/config.js`: `showFlags`, `preferPrimaryGuildTag`
+(`true` shows your real guild tag — currently `MRIX`; set `false` to pin the
+`MRX` chip from the original design), `customBadge` (used when you have no
+primary guild tag; set `""` to hide), and `fallbackStatus`.
+
+## Entry gate
+
+On load, a plain full-screen **Click To Enter** text link covers the page. It uses
+the same chromatic glitch as the main name. Clicking it (or pressing `Enter`/`Space`)
+fades the gate away and starts the music automatically — the click is the user
+gesture browsers require for audio. Set `intro.enabled: false` in `js/config.js`
+to remove the gate, or `intro.autoplayAudio: false` to keep the gate but leave
+music paused until you press play.
+
+## Cursor trail
+
+A custom cursor trail overlays the page: 20 spring-driven white ribbons follow
+the pointer (the "Canvas" cursor effect from frail.lol). The normal system
+cursor stays visible, and the trail is `pointer-events: none`, so nothing on
+the page becomes harder to click. It also reacts to touch drags.
+
+Tune it under `cursor` in `js/config.js`:
+
+- `enabled` — turn the whole effect on/off.
+- `color` — ribbon colour (default `#ffffff`).
+- `trails` — ribbon count; higher means a denser glow.
+- `size` — nodes per ribbon; higher means a longer tail.
+- `friction`, `dampening`, `tension` — spring feel.
+- `respectReducedMotion` — set `true` to disable it for visitors who prefer
+  reduced motion.
+
+It pauses while the tab is hidden or the window loses focus and resumes on
+return.
+
+## Details
+
+- Responsive down to ~360px wide; the player compacts and the quote reflows.
+- Cards, pills, social icons, and the player use one transparent white gradient
+  glass style — tune `--glass`, `--glass-border`, and `--glass-blur` in
+  `css/style.css`.
+- Keyboard: `Space` play/pause, `←` / `→` seek 5s, `Home` / `End` jump to the
+  start/end of the track when the progress bar is focused.
+- `prefers-reduced-motion` disables snow, parallax, and entrance motion; the
+  name/entry glitch and video keep playing unless `video.respectReducedMotion`
+  is enabled.
+- Everything is local except Google Fonts (Inter, Rubik Glitch, JetBrains Mono)
+  and the Discord requests to Lanyard / Discord's avatar CDN. Fonts fall back to
+  system fonts offline.
