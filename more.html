@@ -80,6 +80,39 @@
       text-transform: uppercase;
     }
 
+    .specs {
+      display: grid;
+      gap: 7px;
+      width: 100%;
+      max-width: 260px;
+      margin: 2px 0 0;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+
+    .specs li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--muted);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      line-height: 1.35;
+    }
+
+    .specs li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.45em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(168, 220, 255, 0.55);
+    }
+
     @media (max-width: 700px) {
       .card { grid-template-columns: 1fr; gap: 20px; }
       .gallery img { max-width: 200px; }
@@ -136,6 +169,18 @@
         <img src="assets/mouse-black.png" alt="ATTACK SHARK R3 magnesium alloy wireless gaming mouse in black" width="800" height="800" />
       </a>
       <span class="gallery__tag">ATTACK SHARK R3 &middot; BLACK</span>
+
+      <ul class="specs">
+        <li>46g Ultra-light</li>
+        <li>Magnesium Alloy</li>
+        <li>PAW3395 Gaming Sensor</li>
+        <li>Tri-modes Connection</li>
+        <li>80 Million Clicks</li>
+        <li>TTC Encoder</li>
+        <li>Self-developed Driver</li>
+        <li>Smart Sleep</li>
+        <li>Ergonomic Design</li>
+      </ul>
     </div>
 
     <div class="content">

@@ -107,6 +107,8 @@ are served as static files with range requests supported by Vercel's CDN.
   (`tiktok`, `discord`, `roblox`, `facebook`, `telegram`). The **More info** pill
   below the icons opens `more.html` in a new tab with a short fade/pulse
   hand-off; edit that file to change the extra info page.
+- **Mouse info** — the image and `.specs` list on the left of `more.html` show the
+  black ATTACK SHARK R3; edit the `<li>` items to change the spec list.
 - **Tooltips** — hover or keyboard-focus any social icon, the sound/player
   controls, or the `Cambodia` and views pills to see its name in a small glass
   tooltip (`Location`, `View people`, etc.). The text comes from `data-tip` in
