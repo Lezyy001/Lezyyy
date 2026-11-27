@@ -108,10 +108,10 @@ are served as static files with range requests supported by Vercel's CDN.
   (`tiktok`, `discord`, `roblox`, `facebook`, `telegram`). The **More info** pill
   below the icons opens `more.html` in a new tab with a short fade/pulse
   hand-off; edit that file to change the extra info page.
-- **Gear info** — `more.html` shows the black ATTACK SHARK R3 (left) with its
-  `.specs` list and the black AULA WIN68 HE keyboard (right). Edit the `<li>`
-  items to change the spec list. It reuses tab 1's `assets/background.mp4`
-  background layers.
+- **Gear info** — `more.html` shows the black ATTACK SHARK R3 (left) and the
+  black AULA WIN68 HE keyboard (right), each with its own `.specs` list. Edit
+  the `<li>` items to change either spec list. It reuses tab 1's
+  `assets/background.mp4` background layers.
 - **Tooltips** — hover or keyboard-focus any social icon, the sound/player
   controls, or the `Cambodia` and views pills to see its name in a small glass
   tooltip (`Location`, `View people`, etc.). The text comes from `data-tip` in
