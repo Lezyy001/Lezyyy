@@ -58,7 +58,7 @@
   </button>
 
   <!-- ===== Main content ===== -->
-  <main class="stage">
+  <main class="stage" id="top">
     <header class="profile">
       <div class="avatar-wrap reveal" style="--d: .05s">
         <span class="spark spark--1" aria-hidden="true"></span>
@@ -165,7 +165,61 @@
         </svg>
       </a>
     </nav>
+
+    <a class="scroll-more" href="#more">
+      <span>Scroll for more</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </a>
   </main>
+
+  <!-- ===== More section ===== -->
+  <section class="more" id="more" aria-labelledby="moreTitle">
+    <div class="more__card reveal" style="--d: .06s">
+      <p class="more__eyebrow">MORE</p>
+      <h2 class="more__title" id="moreTitle">Stay connected.</h2>
+      <p class="more__text">
+        The hardest part isn't loving you, it's knowing you'll never love me the same way.
+      </p>
+
+      <nav class="more__links" aria-label="More ways to connect">
+        <a class="more__link" href="https://tiktok.com/@urfav_lezyy" target="_blank" rel="noopener"
+          data-brand="tiktok">
+          <span class="more__dot" aria-hidden="true"></span>
+          <span>TikTok</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="more__link" href="https://discord.com/users/851394080130203678" target="_blank" rel="noopener"
+          data-brand="discord">
+          <span class="more__dot" aria-hidden="true"></span>
+          <span>Discord</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="more__link" href="https://www.roblox.com/users/10204666646/profile" target="_blank" rel="noopener"
+          data-brand="roblox">
+          <span class="more__dot" aria-hidden="true"></span>
+          <span>Roblox</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="more__link" href="https://web.facebook.com/lezyy.19Dec" target="_blank" rel="noopener"
+          data-brand="facebook">
+          <span class="more__dot" aria-hidden="true"></span>
+          <span>Facebook</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="more__link" href="https://t.me/whotfislezyy" target="_blank" rel="noopener"
+          data-brand="telegram">
+          <span class="more__dot" aria-hidden="true"></span>
+          <span>Telegram</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <a class="more__back" href="#top">Back to top ↑</a>
+    </div>
+  </section>
 
   <!-- ===== Music player ===== -->
   <audio id="audioEl" preload="metadata" loop hidden></audio>

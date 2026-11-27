@@ -198,6 +198,7 @@
       const item = document.createElement("span");
       item.className = "flag";
       item.title = flag.name;
+      item.setAttribute("role", "img");
       item.setAttribute("aria-label", flag.name);
       item.style.setProperty("--flag", flag.color);
       item.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICONS[flag.icon]}</svg>`;
