@@ -63,6 +63,7 @@ window.SITE_CONFIG = {
     showFlags: true,            // show real Discord badges from public_flags
     showAvatarDecoration: true, // show your real animated avatar decoration when equipped
     preferPrimaryGuildTag: true, // use your real guild tag ("MRIX"); false pins customBadge ("MRX")
+    showGuildBadge: true,       // show Discord's real guild-tag badge image next to the tag
     customBadge: "MRX",         // fallback chip when you have no primary server tag ("" hides it)
     fallbackStatus: "Something doesn't feel right.",
   },

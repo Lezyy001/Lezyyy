@@ -172,20 +172,25 @@ Setup:
 Data refreshes every 15 seconds (`discord.pollSeconds`, with a cache-busting
 query) and the last successful result is cached in `localStorage`, so the card
 still shows something while offline. The server tag starts hidden and only
-appears once real Lanyard data arrives, so a stale tag never flashes. Before you
-join Lanyard the API returns `user_not_monitored`; the console prints the fix.
+appears once real Lanyard data arrives with `identity_enabled: true`, so a stale
+tag never flashes. The tag chip now uses Discord's real `guild-tag-badges` image
+for your server badge (with the lightning icon as fallback) instead of a made-up
+icon, and the public flag names match Discord's actual badges (`1 << 17` is Early
+Verified Bot Developer, `1 << 18` is Certified Moderator). Before you join
+Lanyard the API returns `user_not_monitored`; the console prints the fix.
 
-Both avatars (the big one and the one in the presence card) now sync to your
+All three avatars (intro gate, big profile one and the presence card) now sync to your
 Discord avatar, link to `https://discord.com/users/851394080130203678`, and show
 your equipped decoration. The animated decoration is loaded from Discord's
 collectibles CDN with a static PNG fallback; `assets/avatar.svg` is used if the
 Discord avatar cannot load or presence is unavailable. Set
 `discord.showAvatarDecoration: false` in `js/config.js` if you prefer no ring.
 
-Other card options in `js/config.js`: `showFlags`, `preferPrimaryGuildTag`
-(`true` shows your real guild tag — currently `MRIX`; set `false` to pin the
-`MRX` chip from the original design), `customBadge` (used when you have no
-primary guild tag; set `""` to hide), and `fallbackStatus`.
+Other card options in `js/config.js`: `showFlags`, `showGuildBadge` (real CDN
+badge image), `preferPrimaryGuildTag` (`true` shows your real guild tag —
+currently `MRIX`; set `false` to pin the `MRX` chip from the original design),
+`customBadge` (used when you have no primary guild tag; set `""` to hide), and
+`fallbackStatus`.
 
 ## Entry gate
 

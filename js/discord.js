@@ -19,6 +19,8 @@
     statusIcon: document.getElementById("dcStatusIcon"),
     dot: document.getElementById("dcDot"),
     badge: document.getElementById("dcBadge"),
+    badgeImg: document.getElementById("dcBadgeImg"),
+    badgeIcon: document.querySelector("#dcBadge .badge__icon"),
     badgeText: document.getElementById("dcBadgeText"),
     flags: document.getElementById("dcFlags"),
     avatarLink: document.getElementById("avatarLink"),
@@ -65,8 +67,8 @@
     { bit: 1 << 8, name: "HypeSquad Balance", icon: "sparkle", color: "#45ddc0" },
     { bit: 1 << 9, name: "Early Supporter", icon: "star", color: "#faa61a" },
     { bit: 1 << 14, name: "Golden Bug Hunter", icon: "bug", color: "#f0b232" },
-    { bit: 1 << 17, name: "Verified Developer", icon: "code", color: "#5865f2" },
-    { bit: 1 << 18, name: "Moderator", icon: "shield", color: "#5865f2" },
+    { bit: 1 << 17, name: "Early Verified Bot Developer", icon: "code", color: "#5865f2" },
+    { bit: 1 << 18, name: "Certified Moderator", icon: "shield", color: "#5865f2" },
     { bit: 1 << 22, name: "Active Developer", icon: "bolt", color: "#3ba55d" },
   ];
 
@@ -182,11 +184,32 @@
 
   const serverTag = (user) => {
     const guild = user.primary_guild;
-    if (config.preferPrimaryGuildTag !== false && guild && guild.identity_enabled !== false &&
+    // Discord only shows the guild tag when identity_enabled is exactly true.
+    if (config.preferPrimaryGuildTag !== false && guild && guild.identity_enabled === true &&
         typeof guild.tag === "string" && guild.tag.trim()) {
       return guild.tag.trim();
     }
     return config.customBadge || "";
+  };
+
+  const renderGuildBadge = (user) => {
+    if (!el.badgeImg || !el.badgeIcon) return;
+    const guild = user.primary_guild;
+    const canShow = config.showGuildBadge !== false && guild?.identity_enabled === true &&
+      guild.identity_guild_id && guild.badge;
+
+    if (canShow) {
+      const src = `https://cdn.discordapp.com/guild-tag-badges/${encodeURIComponent(guild.identity_guild_id)}/${encodeURIComponent(guild.badge)}.png?size=16`;
+      if (el.badgeImg.dataset.badgeFailed !== src && el.badgeImg.getAttribute("src") !== src) {
+        el.badgeImg.src = src;
+        delete el.badgeImg.dataset.badgeFailed;
+      }
+      el.badgeImg.hidden = false;
+      el.badgeIcon.hidden = true;
+    } else {
+      el.badgeImg.hidden = true;
+      el.badgeIcon.hidden = false;
+    }
   };
 
   const renderFlags = (publicFlags) => {
@@ -230,6 +253,7 @@
     if (el.badge) {
       el.badge.hidden = !tag;
       if (el.badgeText) el.badgeText.textContent = tag;
+      renderGuildBadge(user);
     }
 
     renderFlags(Number(user.public_flags) || 0);
@@ -273,6 +297,12 @@
       }
     });
   }
+
+  el.badgeImg?.addEventListener("error", () => {
+    el.badgeImg.dataset.badgeFailed = el.badgeImg.getAttribute("src") || "";
+    el.badgeImg.hidden = true;
+    if (el.badgeIcon) el.badgeIcon.hidden = false;
+  });
 
   const API = `https://api.lanyard.rest/v1/users/${encodeURIComponent(userId)}`;
   const apiUrl = () => `${API}?_=${Date.now()}`; // bypass stale intermediary caches
