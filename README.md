@@ -61,7 +61,7 @@ are served as static files with range requests supported by Vercel's CDN.
 - **Location** — the `.pill` text (default: Cambodia).
 - **Socials** — replace the `href` on each `.social` link. Add or remove links by
   copying a block; `data-brand` picks the hover colour
-  (`tiktok`, `discord`, `roblox`, `facebook`).
+  (`tiktok`, `discord`, `roblox`, `facebook`, `telegram`).
 - **Music player** — drop MP3s in `assets/audio/` (e.g. `01.mp3`, `02.mp3`,
   `03.mp3`) and list them under `audio.tracks` in `js/config.js`. Each entry
   takes `title` and `src`; `duration` is only a fallback before metadata loads.
