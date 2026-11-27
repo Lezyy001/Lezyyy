@@ -105,7 +105,7 @@ are served as static files with range requests supported by Vercel's CDN.
 - **Location** — the `.pill` text (default: Cambodia).
 - **Socials** — replace the `href` on each `.social` link. Add or remove links by
   copying a block; `data-brand` picks the hover colour
-  (`tiktok`, `discord`, `roblox`, `facebook`, `telegram`). The **More info** pill
+  (`tiktok`, `discord`, `instagram`, `facebook`, `telegram`). The **More info** pill
   below the icons slides the gear panel in over the main stage inside the same
   page (no new tab), with a simple **THIS IS WHAT I USED TO PLAY EVERY SINGLE
   DAY** heading, a **Back** button / `Esc` to return. `more.html` is kept only
