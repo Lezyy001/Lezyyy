@@ -173,9 +173,9 @@ Data refreshes every 15 seconds (`discord.pollSeconds`, with a cache-busting
 query) and the last successful result is cached in `localStorage`, so the card
 still shows something while offline. The server tag starts hidden and only
 appears once real Lanyard data arrives with `identity_enabled: true`, so a stale
-tag never flashes. The tag is rendered as quiet Discord-style text tucked beside
-the name (no glass pill or glow) using Discord's real `guild-tag-badges` image
-for the server badge, with the lightning icon as fallback. Public badges are
+tag never flashes. The tag is rendered as near-white Discord-style text tucked
+beside the name (no glass pill or glow) using Discord's real `guild-tag-badges`
+image for the server badge, with the lightning icon as fallback. Public badges are
 plain small icons and their names match Discord's actual badges (`1 << 17` is
 Early Verified Bot Developer, `1 << 18` is Certified Moderator). Before you join
 Lanyard the API returns `user_not_monitored`; the console prints the fix.

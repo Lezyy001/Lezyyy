@@ -836,7 +836,7 @@ body {
   text-overflow: ellipsis;
 }
 
-/* Discord-style server tag: quiet text tucked beside the name, no glass pill. */
+/* Discord-style server tag: near-white text beside the name, no glass pill. */
 .badge {
   flex: none;
   display: inline-flex;
@@ -851,12 +851,11 @@ body {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1;
-  color: #b8c6dc;
-  opacity: 0.85;
-  transform: translateY(-1px);
+  color: #f2f3f5;
+  opacity: 0.9;
 }
 
 .badge__icon { color: #a8b9d6; }
