@@ -27,6 +27,19 @@
     host.appendChild(tip);
   });
 
+  /* "More info" keeps the native new-tab behaviour and adds a short,
+     smooth hand-off animation on this page. */
+  const moreBtn = document.querySelector(".social-more");
+  if (moreBtn) {
+    moreBtn.addEventListener("click", (event) => {
+      if (reduceMotion || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      moreBtn.classList.remove("is-opening");
+      void moreBtn.offsetWidth;
+      moreBtn.classList.add("is-opening");
+      window.setTimeout(() => moreBtn.classList.remove("is-opening"), 600);
+    });
+  }
+
   const glitchTargets = document.querySelectorAll(".name, .intro__label, .intro__avatar");
   if (glitchTargets.length && window.SITE_CONFIG?.glitchName !== false) {
     const glitchFrames = ["1", "2", "3"];
