@@ -62,7 +62,7 @@ it unique, and don't use it for anything sensitive.
 ```
 index.html            page markup
 more.html             "More info" page opened by the More info pill
-assets/mouse-black.jpg black ATTACK SHARK R3 image shown on more.html
+assets/mouse-black.png transparent black ATTACK SHARK R3 mouse (no battery) on more.html
 vercel.json           Vercel static-hosting config (no build step)
 css/style.css         layout, glass UI, glitch + animations, video layers
 js/config.js          Discord ID + video/audio/cursor settings <- start here
