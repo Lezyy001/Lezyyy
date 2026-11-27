@@ -1,8 +1,7 @@
 # lzyyy — bio page
 
 A single-page personal bio site with a dark, snowy, blue-hour mood: glitch name,
-quote, location, live Discord presence, social links, view counter, bouncing
-**Scroll down** / **Scroll top** cues, a full-screen quote section, music player
+bio, location, live Discord presence, social links, view counter, music player
 UI, optional full-screen video, and snow. No build step, no frameworks, no
 external JS libraries.
 
@@ -110,11 +109,6 @@ are served as static files with range requests supported by Vercel's CDN.
   `index.html`; play, mute, and sound tips update with their state in
   `js/main.js`. Tooltip spans are `aria-hidden`, so screen readers announce only
   the real label once.
-- **Scroll down / top** — the bouncing **Scroll down** cue links to `#more`;
-  the matching **Scroll top** cue there returns to `#top`. The page uses CSS
-  scroll snapping, so one mouse-wheel scroll moves between the two sections and
-  no mid-scroll resting point is left. Reduced-motion visitors get instant
-  jumps. Edit the text/chevron inside the `.scroll-more` anchors.
 - **Music player** — drop MP3s in `assets/audio/` (e.g. `01.mp3`, `02.mp3`,
   `03.mp3`) and list them under `audio.tracks` in `js/config.js`. Each entry
   takes `title` and `src`; `duration` is only a fallback before metadata loads.
@@ -233,7 +227,7 @@ return.
 
 ## Details
 
-- Responsive down to ~360px wide; the player compacts and the quote reflows.
+- Responsive down to ~360px wide; the player compacts and the bio reflows.
 - Cards, pills, social icons, and the player use one transparent white gradient
   glass style — tune `--glass`, `--glass-border`, and `--glass-blur` in
   `css/style.css`.

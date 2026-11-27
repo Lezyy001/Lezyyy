@@ -27,22 +27,6 @@
     host.appendChild(tip);
   });
 
-  /* Keep the scroll cue just above the fixed music player at any size. */
-  const scrollHints = document.querySelectorAll(".scroll-more");
-  const playerEl = document.getElementById("player");
-
-  if (scrollHints.length && playerEl) {
-    const placeScrollHints = () => {
-      const space = Math.max(104, Math.ceil(window.innerHeight - playerEl.getBoundingClientRect().top + 14));
-      scrollHints.forEach((hint) => { hint.style.bottom = `${space}px`; });
-    };
-
-    placeScrollHints();
-    window.addEventListener("resize", placeScrollHints, { passive: true });
-    window.addEventListener("load", placeScrollHints, { once: true });
-    document.addEventListener("site:enter", () => requestAnimationFrame(placeScrollHints));
-  }
-
   const glitchTargets = document.querySelectorAll(".name, .intro__label, .intro__avatar");
   if (glitchTargets.length && window.SITE_CONFIG?.glitchName !== false) {
     const glitchFrames = ["1", "2", "3"];
