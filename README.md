@@ -17,6 +17,46 @@ python -m http.server 8123
 Use a local server (not `file://`) if you want the background video to autoplay
 reliably and Discord presence to update.
 
+## View counter
+
+A small **live views** pill sits next to the location pill and shows the shared
+**global** view count. The rule is **one device = one count**:
+
+- On a device's first visit, the counter calls `/hit/<key>` once and shows the
+  new global total. If you are the first visitor ever, that is **1 view**.
+- On later visits from the same device, it only calls `/get/<key>` to refresh
+  the displayed total, so refresh/reopen does **not** add another count.
+- Open tabs share the work through `BroadcastChannel` and `localStorage` events,
+  with a short-lived claim so two tabs cannot both submit the one hit.
+- A retry is verified with a read first, so a lost response can never double
+  count. Requests have a timeout and reads retry with backoff.
+
+The pill shows a soft pulsing live dot while synced, a slower blue dot while
+syncing, and an amber dot when the API is unreachable. New totals animate with a
+count-up (automatically disabled for reduced-motion visitors). The total also
+refreshes when the tab regains focus, becomes visible, returns from the
+back/forward cache, and on a timer.
+
+The counter lives at [CountAPI](https://countapi.mileshilliard.com) — a free,
+no-signup counting service. If that service is unreachable, the last known total
+is shown and the device is not marked as counted, so it can contribute later.
+
+Configure it under `views` in `js/config.js`:
+
+- `enabled` — set `false` to hide the counter.
+- `mode` — `"global"` (default, shared count) or `"local"` (old per-browser count).
+- `api` — CountAPI base URL.
+- `key` — your public counter key. Change it to start a fresh global count.
+- `storageKey` — localStorage prefix for the device flag and cached total.
+- `startAt` — fallback shown before the API responds.
+- `refreshSeconds` — live refresh interval (10–3600, default 45).
+- `timeoutMs` / `maxRetries` — request timeout and read retries.
+- `claimTtlMs` — how long a tab owns the first-hit claim.
+- `animate` — turn the count-up animation off.
+
+The counter key is public: anyone who knows it can read or bump the number. Keep
+it unique, and don't use it for anything sensitive.
+
 ## Files
 
 ```
@@ -24,6 +64,7 @@ index.html            page markup
 vercel.json           Vercel static-hosting config (no build step)
 css/style.css         layout, glass UI, glitch + animations, video layers
 js/config.js          Discord ID + video/audio/cursor settings <- start here
+js/views.js           global page view counter (one count per device)
 js/discord.js         Lanyard fetch/cache/render
 js/main.js            snow canvas, parallax, video, player, glitch, avatar fallback
 js/cursor.js          spring-based cursor trail canvas
@@ -62,6 +103,12 @@ are served as static files with range requests supported by Vercel's CDN.
 - **Socials** — replace the `href` on each `.social` link. Add or remove links by
   copying a block; `data-brand` picks the hover colour
   (`tiktok`, `discord`, `roblox`, `facebook`, `telegram`).
+- **Tooltips** — hover or keyboard-focus any social icon, the sound/player
+  controls, or the `Cambodia` and views pills to see its name in a small glass
+  tooltip (`Location`, `View people`, etc.). The text comes from `data-tip` in
+  `index.html`; play, mute, and sound tips update with their state in
+  `js/main.js`. Tooltip spans are `aria-hidden`, so screen readers announce only
+  the real label once.
 - **Music player** — drop MP3s in `assets/audio/` (e.g. `01.mp3`, `02.mp3`,
   `03.mp3`) and list them under `audio.tracks` in `js/config.js`. Each entry
   takes `title` and `src`; `duration` is only a fallback before metadata loads.

@@ -10,6 +10,23 @@
 
   if (window.SITE_CONFIG?.glitchName === false) root.classList.add("no-glitch");
 
+  /* Icon tooltips. The visible text lives in aria-hidden spans so screen
+     readers announce only each control's real label, not a duplicate. */
+  const setTip = (host, text) => {
+    if (!host) return;
+    host.setAttribute("data-tip", text);
+    const tip = host.querySelector(".tip");
+    if (tip) tip.textContent = text;
+  };
+
+  document.querySelectorAll("[data-tip]").forEach((host) => {
+    const tip = document.createElement("span");
+    tip.className = "tip";
+    tip.setAttribute("aria-hidden", "true");
+    tip.textContent = host.getAttribute("data-tip") || "";
+    host.appendChild(tip);
+  });
+
   const glitchTargets = document.querySelectorAll(".name, .intro__btn");
   if (glitchTargets.length && window.SITE_CONFIG?.glitchName !== false) {
     const glitchFrames = ["1", "2", "3"];
@@ -396,6 +413,7 @@
         muteBtn.classList.toggle("is-muted", muted);
         muteBtn.setAttribute("aria-pressed", String(muted));
         muteBtn.setAttribute("aria-label", muted ? "Unmute" : "Mute");
+        setTip(muteBtn, muted ? "Unmute" : "Mute");
       }
     };
 
@@ -434,12 +452,14 @@
       player.classList.toggle("is-playing", playing);
       playBtn.setAttribute("aria-pressed", String(playing));
       playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+      setTip(playBtn, playing ? "Pause" : "Play");
 
       if (soundBtn) {
         soundBtn.classList.toggle("is-on", playing);
         soundBtn.classList.toggle("is-off", !playing);
         soundBtn.setAttribute("aria-pressed", String(playing));
         soundBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+        setTip(soundBtn, playing ? "Pause music" : "Play music");
       }
     };
 

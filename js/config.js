@@ -6,6 +6,25 @@ window.SITE_CONFIG = {
   glitchName: true,           // chromatic glitch on the <h1> name and entry text (works with reduced motion)
 
   /**
+   * Page view counter — one count per device, shared globally.
+   * Powered by CountAPI (https://countapi.mileshilliard.com), no key/signup.
+   * Change `key` to start a fresh global counter.
+   */
+  views: {
+    enabled: true,            // set false to hide the view counter
+    mode: "global",           // "global" = shared count, "local" = this browser only
+    api: "https://countapi.mileshilliard.com/api/v1",
+    key: "lezyyy-iranort-site-views", // unique public counter key
+    storageKey: "lzyyy:views", // localStorage prefix used for the device flag + cache
+    startAt: 0,               // fallback shown before the API responds
+    refreshSeconds: 45,       // refresh the live total this often (10–3600)
+    timeoutMs: 6000,          // abort a slow request after this long
+    maxRetries: 2,            // retries for read requests (the hit is never blindly retried)
+    claimTtlMs: 90000,        // how long another tab owns the one-time hit
+    animate: true,            // animated count-up (auto-disabled for reduced motion)
+  },
+
+  /**
    * Cursor trail — spring-based ribbons that follow the pointer.
    */
   cursor: {

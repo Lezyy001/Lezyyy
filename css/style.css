@@ -441,6 +441,7 @@ body {
 }
 
 .pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -457,6 +458,115 @@ body {
 }
 
 .pill svg { color: #a8dcff; opacity: 0.9; }
+
+/* Premium live views counter -------------------------------------------- */
+
+@property --views-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.pill--views {
+  position: relative;
+  isolation: isolate;
+  cursor: default;
+  border-color: rgba(168, 220, 255, 0.38);
+  background:
+    radial-gradient(90% 150% at 12% 0%, rgba(168, 220, 255, 0.24), transparent 72%),
+    linear-gradient(180deg, rgba(168, 220, 255, 0.2), rgba(255, 154, 216, 0.08));
+  box-shadow:
+    0 14px 32px -18px rgba(140, 210, 255, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.pill--views::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--views-angle),
+    transparent 0deg,
+    rgba(168, 220, 255, 0.95) 90deg,
+    rgba(255, 154, 216, 0.9) 180deg,
+    transparent 270deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: viewsSpin 7s linear infinite;
+}
+
+.pill--views > * { position: relative; z-index: 2; }
+
+.views__icon {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  color: var(--pink);
+  filter: drop-shadow(0 0 5px rgba(255, 154, 216, 0.65));
+}
+
+.views__icon svg { color: inherit; opacity: 1; }
+
+.views__label {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+  color: #f4f9ff;
+}
+
+.views__live {
+  width: 5px;
+  height: 5px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 9px rgba(255, 154, 216, 0.9);
+  animation: viewsPulse 2.4s ease-in-out infinite;
+}
+
+.pill--views.is-counted { animation: viewPop 0.6s ease-out both; }
+
+@keyframes viewPop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes viewsSpin {
+  to { --views-angle: 360deg; }
+}
+
+@keyframes viewsPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.pill--views[data-state="loading"] .views__live,
+.pill--views[data-state="syncing"] .views__live {
+  background: #a8dcff;
+  box-shadow: 0 0 9px rgba(168, 220, 255, 0.9);
+  animation-duration: 0.9s;
+}
+
+.pill--views[data-state="cached"] .views__live {
+  background: #ffd166;
+  box-shadow: 0 0 9px rgba(255, 209, 102, 0.8);
+  animation: none;
+  opacity: 0.7;
+}
+
+.pill--views.is-bumping .views__label { animation: viewsBump 0.45s ease-out; }
+
+@keyframes viewsBump {
+  40% { transform: translateY(-2px); text-shadow: 0 0 14px rgba(255, 154, 216, 0.95); }
+}
 
 /* Presence card --------------------------------------------------------- */
 
@@ -700,6 +810,90 @@ body {
 .social[data-brand="facebook"] { --brand: #4d94ff; }
 .social[data-brand="telegram"] { --brand: #2aabee; }
 
+/* Icon tooltips ---------------------------------------------------------- */
+
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  z-index: 12;
+  translate: -50% 5px;
+  padding: 5px 9px;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: rgba(9, 16, 30, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #eaf4ff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+.social::before,
+.sound::before,
+.ctrl::before,
+.volume__btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  z-index: 11;
+  width: 7px;
+  height: 7px;
+  translate: -50% 5px rotate(45deg);
+  border-right: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  background: rgba(9, 16, 30, 0.94);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+.pill:is(:hover, :focus, :focus-visible) .tip,
+.social:is(:hover, :focus, :focus-visible) .tip,
+.sound:is(:hover, :focus, :focus-visible) .tip,
+.ctrl:is(:hover, :focus, :focus-visible) .tip,
+.volume__btn:is(:hover, :focus, :focus-visible) .tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.social:is(:hover, :focus, :focus-visible)::before,
+.sound:is(:hover, :focus, :focus-visible)::before,
+.ctrl:is(:hover, :focus, :focus-visible)::before,
+.volume__btn:is(:hover, :focus, :focus-visible)::before {
+  opacity: 1;
+  translate: -50% 0 rotate(45deg);
+}
+
+/* The sound button sits at the top edge, so its tooltip opens downward. */
+.sound .tip {
+  bottom: auto;
+  top: calc(100% + 9px);
+  translate: -50% -5px;
+}
+
+.sound::before {
+  bottom: auto;
+  top: calc(100% + 4px);
+  translate: -50% -5px rotate(45deg);
+  border: 0;
+  border-left: 1px solid var(--glass-border);
+  border-top: 1px solid var(--glass-border);
+}
+
+.sound:is(:hover, :focus, :focus-visible) .tip { translate: -50% 0; }
+.sound:is(:hover, :focus, :focus-visible)::before { translate: -50% 0 rotate(45deg); }
+
 /* ==========================================================================
    Music player
    ========================================================================== */
@@ -795,7 +989,7 @@ body {
   position: relative;
   display: flex;
   align-items: center;
-  height: 16px;
+  height: 26px; /* comfortable touch target; the visible track stays 4px */
   cursor: pointer;
   touch-action: none;
   border-radius: 99px;
@@ -846,10 +1040,11 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 5px;
+  margin-top: 2px;
 }
 
 .volume__btn {
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
@@ -874,7 +1069,7 @@ body {
   --vol: 80%;
   flex: 1;
   min-width: 0;
-  height: 14px;
+  height: 24px; /* comfortable touch target */
   margin: 0;
   padding: 0;
   appearance: none;
@@ -938,6 +1133,7 @@ body {
 }
 
 .ctrl {
+  position: relative;
   display: grid;
   place-items: center;
   width: 32px;
@@ -1082,7 +1278,8 @@ body {
   .player__art { width: 42px; height: 42px; border-radius: 10px; }
   .player__title { font-size: 10.5px; letter-spacing: 0.12em; }
   .player__head { margin-bottom: 4px; }
-  .player__volume { gap: 6px; margin-top: 3px; }
+  .player__volume { gap: 6px; margin-top: 0; }
+  .player__bar, .volume__range { height: 24px; }
   .volume__btn { width: 18px; height: 18px; }
   .volume__value { display: none; }
   .player__controls { gap: 0; }
