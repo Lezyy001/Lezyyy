@@ -103,7 +103,7 @@ are served as static files with range requests supported by Vercel's CDN.
 - **Location** — the `.pill` text (default: Cambodia).
 - **Socials** — replace the `href` on each `.social` link. Add or remove links by
   copying a block; `data-brand` picks the hover colour
-  (`tiktok`, `discord`, `roblox`, `facebook`).
+  (`tiktok`, `discord`, `roblox`, `facebook`, `telegram`).
 - **Tooltips** — hover or keyboard-focus any social icon, the sound/player
   controls, or the `Cambodia` and views pills to see its name in a small glass
   tooltip (`Location`, `View people`, etc.). The text comes from `data-tip` in
