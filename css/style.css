@@ -107,6 +107,10 @@ body {
   overflow: hidden;
   border: 1px solid rgba(168, 220, 255, 0.45);
   border-radius: 50%;
+  -webkit-border-radius: 50%;
+  /* Force iOS Safari to clip transformed/animated children to the circle. */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+          mask-image: radial-gradient(white, black);
   background: #0b1220;
   box-shadow:
     0 0 0 6px rgba(0, 0, 0, 0.55),
@@ -120,6 +124,10 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  clip-path: circle(50% at 50% 50%);
+  -webkit-clip-path: circle(50% at 50% 50%);
   animation: avatarJitter 5.6s steps(1, end) infinite;
 }
 
@@ -131,6 +139,8 @@ body {
   background-image: var(--avatar);
   background-size: cover;
   background-position: center;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
