@@ -1125,6 +1125,33 @@ body {
   width: min(680px, 100%);
 }
 
+.more__note {
+  margin: 0 0 26px;
+  text-align: center;
+}
+
+.more__note-title {
+  margin: 0 0 7px;
+  color: var(--accent);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.more__note-text {
+  margin: 0;
+  color: rgba(197, 214, 238, 0.72);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
 .more__quote {
   position: relative;
   margin: 0;
