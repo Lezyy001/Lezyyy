@@ -936,6 +936,11 @@ body {
   animation: scrollBounce 1.25s ease-in-out infinite;
 }
 
+.scroll-more--top svg {
+  rotate: 180deg;
+  animation-name: scrollBounceUp;
+}
+
 .scroll-more:is(:hover, :focus-visible) {
   color: #fff;
   opacity: 1;
@@ -946,7 +951,12 @@ body {
   50% { transform: translateY(6px); }
 }
 
-/* More section ----------------------------------------------------------- */
+@keyframes scrollBounceUp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Quote section ---------------------------------------------------------- */
 
 .more {
   position: relative;
@@ -961,105 +971,36 @@ body {
 }
 
 .more__card {
-  width: min(520px, 100%);
-  padding: 32px 30px 28px;
-  border: 1px solid var(--glass-border);
+  width: min(640px, 100%);
+  padding: 38px 34px;
   border-radius: 24px;
   background:
     radial-gradient(90% 140% at 12% 0%, rgba(168, 220, 255, 0.18), transparent 72%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  box-shadow:
-    0 30px 70px -30px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.75);
 }
 
-.more__eyebrow {
-  margin: 0 0 10px;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-}
-
-.more__title {
+.more__quote {
+  position: relative;
   margin: 0;
-  font-size: clamp(1.7rem, 5vw, 2.35rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  padding: 12px 0 4px;
+  color: #e9f2ff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(14px, 1.7vw, 17px);
+  font-style: italic;
+  line-height: 1.9;
+  text-align: center;
+  text-wrap: pretty;
 }
 
-.more__text {
-  max-width: 42ch;
-  margin: 14px auto 0;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.7;
+.more__quote::first-letter {
+  color: var(--accent);
+  font-size: 1.35em;
 }
 
-.more__links {
-  display: grid;
-  gap: 8px;
-  margin: 26px 0 20px;
-}
-
-.more__link {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 11px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-}
-
-.more__link span:last-child {
-  margin-left: auto;
-  color: var(--dim);
-  font-size: 12px;
-}
-
-.more__link:is(:hover, :focus-visible) {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--brand, #a8dcff) 50%, transparent);
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.more__link[data-brand="tiktok"] { --brand: #25f4ee; }
-.more__link[data-brand="discord"] { --brand: #7289ff; }
-.more__link[data-brand="roblox"] { --brand: #ff6a6a; }
-.more__link[data-brand="facebook"] { --brand: #4d94ff; }
-.more__link[data-brand="telegram"] { --brand: #2aabee; }
-
-.more__dot {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--brand, #a8dcff);
-  box-shadow: 0 0 12px var(--brand, #a8dcff);
-}
-
-.more__back {
-  display: inline-block;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
-
-.more__back:is(:hover, :focus-visible) { color: #fff; }
+.more__quote p { margin: 0; }
 
 /* ==========================================================================
    Music player

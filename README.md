@@ -2,9 +2,9 @@
 
 A single-page personal bio site with a dark, snowy, blue-hour mood: glitch name,
 quote, location, live Discord presence, social links, view counter, bouncing
-**Scroll for more** cue, a second connect section, music player UI, optional
-full-screen video, and snow. No build step, no frameworks, no external JS
-libraries.
+**Scroll down** / **Scroll top** cues, a full-screen quote section, music player
+UI, optional full-screen video, and snow. No build step, no frameworks, no
+external JS libraries.
 
 ## Run it
 
@@ -110,11 +110,11 @@ are served as static files with range requests supported by Vercel's CDN.
   `index.html`; play, mute, and sound tips update with their state in
   `js/main.js`. Tooltip spans are `aria-hidden`, so screen readers announce only
   the real label once.
-- **Scroll for more** — the bouncing cue at the bottom of the first screen links
-  to `#more`. Both sections are full-height, `html` uses smooth scrolling, and
-  reduced-motion visitors get an instant jump instead. Update the text and
-  chevron in the `.scroll-more` anchor; edit the `#more` section for the links
-  and quote shown below.
+- **Scroll down / top** — the bouncing **Scroll down** cue links to `#more`;
+  the matching **Scroll top** cue there returns to `#top`. Both sections are
+  full-height, `html` uses smooth scrolling, and reduced-motion visitors get an
+  instant jump instead. Edit the text/chevron inside the `.scroll-more` anchors;
+  the quote itself lives in the `#more` section.
 - **Music player** — drop MP3s in `assets/audio/` (e.g. `01.mp3`, `02.mp3`,
   `03.mp3`) and list them under `audio.tracks` in `js/config.js`. Each entry
   takes `title` and `src`; `duration` is only a fallback before metadata loads.

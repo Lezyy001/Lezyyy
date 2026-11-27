@@ -28,19 +28,19 @@
   });
 
   /* Keep the scroll cue just above the fixed music player at any size. */
-  const scrollHint = document.querySelector(".scroll-more");
+  const scrollHints = document.querySelectorAll(".scroll-more");
   const playerEl = document.getElementById("player");
 
-  if (scrollHint && playerEl) {
-    const placeScrollHint = () => {
-      const space = window.innerHeight - playerEl.getBoundingClientRect().top + 14;
-      scrollHint.style.bottom = `${Math.max(104, Math.ceil(space))}px`;
+  if (scrollHints.length && playerEl) {
+    const placeScrollHints = () => {
+      const space = Math.max(104, Math.ceil(window.innerHeight - playerEl.getBoundingClientRect().top + 14));
+      scrollHints.forEach((hint) => { hint.style.bottom = `${space}px`; });
     };
 
-    placeScrollHint();
-    window.addEventListener("resize", placeScrollHint, { passive: true });
-    window.addEventListener("load", placeScrollHint, { once: true });
-    document.addEventListener("site:enter", () => requestAnimationFrame(placeScrollHint));
+    placeScrollHints();
+    window.addEventListener("resize", placeScrollHints, { passive: true });
+    window.addEventListener("load", placeScrollHints, { once: true });
+    document.addEventListener("site:enter", () => requestAnimationFrame(placeScrollHints));
   }
 
   const glitchTargets = document.querySelectorAll(".name, .intro__btn");
