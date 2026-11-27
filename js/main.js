@@ -43,7 +43,7 @@
     document.addEventListener("site:enter", () => requestAnimationFrame(placeScrollHints));
   }
 
-  const glitchTargets = document.querySelectorAll(".name");
+  const glitchTargets = document.querySelectorAll(".name, .intro__label, .intro__avatar");
   if (glitchTargets.length && window.SITE_CONFIG?.glitchName !== false) {
     const glitchFrames = ["1", "2", "3"];
     let glitchStep = 0;
@@ -73,14 +73,26 @@
       showFrame();
     };
 
-    const scheduleGlitch = (element, initialDelay) => {
+    const scheduleGlitch = (element, quick) => {
       window.setTimeout(() => {
         glitchBurst(element);
-        scheduleGlitch(element);
-      }, initialDelay ?? 1800 + Math.random() * 2200);
+        scheduleGlitch(element, quick);
+      }, quick ? 900 + Math.random() * 1100 : 1800 + Math.random() * 2200);
     };
 
-    glitchTargets.forEach((element) => scheduleGlitch(element));
+    glitchTargets.forEach((element) => scheduleGlitch(element, !!element.closest(".intro")));
+  }
+
+  /* Keep the intro's chromatic ghost layers on the same image as the real
+     avatar, including when Discord swaps in the live CDN URL. */
+  const introAvatar = document.getElementById("introAvatar");
+  if (introAvatar) {
+    const syncAvatarVar = () => {
+      const src = introAvatar.currentSrc || introAvatar.src;
+      introAvatar.parentElement?.style.setProperty("--avatar", `url("${src}")`);
+    };
+    introAvatar.addEventListener("load", syncAvatarVar);
+    syncAvatarVar();
   }
 
   /* ------------------------------------------------------------------------

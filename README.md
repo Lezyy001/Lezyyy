@@ -190,7 +190,9 @@ primary guild tag; set `""` to hide), and `fallbackStatus`.
 ## Entry gate
 
 On load, a cinematic full-screen gate covers the page: a black iris vignette with
-your **live Discord avatar**, a small moon glyph, and **Click To Enter**. Clicking
+your **live Discord avatar**, a small moon glyph, and a glitching **Click To
+Enter** label. Both the avatar and the text get occasional RGB-split jitter and
+chromatic slices (the same bursts as the name, but more frequent). Clicking
 anywhere (or pressing `Enter`/`Space`) blurs the avatar into black, opens the iris,
 reveals the site and starts the music automatically — the click is the user
 gesture browsers require for audio. Reduced-motion visitors skip the animation.
