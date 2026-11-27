@@ -43,7 +43,7 @@
     document.addEventListener("site:enter", () => requestAnimationFrame(placeScrollHints));
   }
 
-  const glitchTargets = document.querySelectorAll(".name, .intro__btn");
+  const glitchTargets = document.querySelectorAll(".name");
   if (glitchTargets.length && window.SITE_CONFIG?.glitchName !== false) {
     const glitchFrames = ["1", "2", "3"];
     let glitchStep = 0;
@@ -80,12 +80,7 @@
       }, initialDelay ?? 1800 + Math.random() * 2200);
     };
 
-    glitchTargets.forEach((element) => {
-      const initialDelay = element.classList.contains("intro__btn")
-        ? 600 + Math.random() * 700
-        : undefined;
-      scheduleGlitch(element, initialDelay);
-    });
+    glitchTargets.forEach((element) => scheduleGlitch(element));
   }
 
   /* ------------------------------------------------------------------------
@@ -99,16 +94,26 @@
     if (introConfig.enabled === false) intro.classList.add("is-hidden");
 
     const enter = () => {
-      if (intro.classList.contains("is-hidden")) return;
-      intro.classList.add("is-hidden");
+      if (intro.classList.contains("is-hidden") || intro.classList.contains("is-entering")) return;
+      intro.classList.add("is-entering");
       intro.setAttribute("aria-hidden", "true");
       document.dispatchEvent(new CustomEvent("site:enter"));
+
+      if (reduceMotion) {
+        intro.classList.add("is-hidden");
+      } else {
+        window.setTimeout(() => intro.classList.add("is-hidden"), 520);
+      }
     };
 
-    enterBtn?.addEventListener("click", enter);
+    intro.addEventListener("click", enter);
+    enterBtn?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      enter();
+    });
 
     window.addEventListener("keydown", (event) => {
-      if (intro.classList.contains("is-hidden")) return;
+      if (intro.classList.contains("is-hidden") || intro.classList.contains("is-entering")) return;
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         enter();

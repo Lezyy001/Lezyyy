@@ -189,12 +189,14 @@ primary guild tag; set `""` to hide), and `fallbackStatus`.
 
 ## Entry gate
 
-On load, a plain full-screen **Click To Enter** text link covers the page. It uses
-the same chromatic glitch as the main name. Clicking it (or pressing `Enter`/`Space`)
-fades the gate away and starts the music automatically — the click is the user
-gesture browsers require for audio. Set `intro.enabled: false` in `js/config.js`
-to remove the gate, or `intro.autoplayAudio: false` to keep the gate but leave
-music paused until you press play.
+On load, a cinematic full-screen gate covers the page: a black iris vignette with
+your **live Discord avatar**, a small moon glyph, and **Click To Enter**. Clicking
+anywhere (or pressing `Enter`/`Space`) blurs the avatar into black, opens the iris,
+reveals the site and starts the music automatically — the click is the user
+gesture browsers require for audio. Reduced-motion visitors skip the animation.
+Set `intro.enabled: false` in `js/config.js` to remove the gate, or
+`intro.autoplayAudio: false` to keep the gate but leave music paused until you
+press play.
 
 ## Cursor trail
 

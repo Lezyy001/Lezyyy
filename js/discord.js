@@ -13,6 +13,7 @@
   const el = {
     avatar: document.getElementById("dcAvatar"),
     mainAvatar: document.getElementById("avatarImg"),
+    introAvatar: document.getElementById("introAvatar"),
     name: document.getElementById("dcName"),
     status: document.getElementById("dcStatus"),
     statusIcon: document.getElementById("dcStatusIcon"),
@@ -249,6 +250,13 @@
       el.mainAvatar.alt = `${name} avatar`;
     }
 
+    if (el.introAvatar) {
+      const src = avatarUrl(user, 256);
+      if (el.introAvatar.dataset.avatarFailed !== src && el.introAvatar.getAttribute("src") !== src) {
+        el.introAvatar.src = src;
+      }
+    }
+
     showDecoration(user);
 
     card.dataset.state = "live";
@@ -257,12 +265,14 @@
 
   /* ---------------------------------------------------------------------- */
 
-  el.avatar?.addEventListener("error", () => {
-    if (!el.avatar.src.endsWith(FALLBACK_AVATAR)) {
-      el.avatar.dataset.avatarFailed = el.avatar.getAttribute("src") || "";
-      el.avatar.src = FALLBACK_AVATAR;
-    }
-  });
+  for (const img of [el.avatar, el.introAvatar]) {
+    img?.addEventListener("error", () => {
+      if (!img.src.endsWith(FALLBACK_AVATAR)) {
+        img.dataset.avatarFailed = img.getAttribute("src") || "";
+        img.src = FALLBACK_AVATAR;
+      }
+    });
+  }
 
   const API = `https://api.lanyard.rest/v1/users/${encodeURIComponent(userId)}`;
   const apiUrl = () => `${API}?_=${Date.now()}`; // bypass stale intermediary caches

@@ -26,7 +26,22 @@
 <body>
   <!-- ===== Entry gate ===== -->
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Enter website">
-    <button class="intro__btn" id="enterBtn" type="button" data-text="Click To Enter">Click To Enter</button>
+    <div class="intro__veil" aria-hidden="true"></div>
+    <svg class="intro__iris" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#000" d="M -28 -8 H 128 V 50 C 104 31 -4 31 -28 50 Z" />
+      <path fill="#000" d="M -28 108 H 128 V 50 C 104 69 -4 69 -28 50 Z" />
+      <path fill="none" stroke="rgba(255,255,255,.2)" stroke-linecap="round" stroke-width=".22"
+        d="M -28 50 C -4 31 104 31 128 50" opacity=".14" />
+      <path fill="none" stroke="rgba(255,255,255,.14)" stroke-linecap="round" stroke-width=".18"
+        d="M -28 50 C -4 69 104 69 128 50" opacity=".08" />
+    </svg>
+    <button class="intro__btn" id="enterBtn" type="button">
+      <span class="intro__avatar" aria-hidden="true">
+        <img src="assets/avatar.svg" alt="" width="120" height="120" id="introAvatar" />
+      </span>
+      <span class="intro__glyph" aria-hidden="true">ִֶָ࣪☾.</span>
+      <span class="intro__label">Click To Enter</span>
+    </button>
   </div>
 
   <!-- ===== Background ===== -->
