@@ -185,9 +185,12 @@
   const serverTag = (user) => {
     const guild = user.primary_guild;
     // Discord only shows the guild tag when identity_enabled is exactly true.
-    if (config.preferPrimaryGuildTag !== false && guild && guild.identity_enabled === true &&
-        typeof guild.tag === "string" && guild.tag.trim()) {
-      return guild.tag.trim();
+    // In sync mode, remove the tag completely when Discord removes it — no stale
+    // placeholder. The custom badge is only for explicitly pinned mode.
+    if (config.preferPrimaryGuildTag !== false) {
+      return guild && guild.identity_enabled === true && typeof guild.tag === "string"
+        ? guild.tag.trim()
+        : "";
     }
     return config.customBadge || "";
   };
@@ -373,10 +376,99 @@
     }
   };
 
+  /* Lanyard WebSocket — pushes tag/presence changes instantly. REST stays as fallback. */
+  let socket = null;
+  let heartbeatTimer = 0;
+  let reconnectTimer = 0;
+  let socketGeneration = 0;
+  let reconnectDelay = 5000;
+
+  const clearSocketTimers = () => {
+    window.clearInterval(heartbeatTimer);
+    heartbeatTimer = 0;
+    window.clearTimeout(reconnectTimer);
+    reconnectTimer = 0;
+  };
+
+  const handleSocketData = (data) => {
+    if (!data?.discord_user) return;
+    render(data);
+    writeCache(data);
+    card.dataset.state = "live";
+    card.title = `Live Discord presence — ${STATUS[data.discord_status]?.label || "Offline"}`;
+  };
+
+  const connectSocket = () => {
+    if (config.liveSync === false || typeof WebSocket === "undefined") return;
+    const generation = ++socketGeneration;
+    clearSocketTimers();
+
+    try {
+      socket = new WebSocket("wss://api.lanyard.rest/socket");
+    } catch {
+      return;
+    }
+
+    socket.addEventListener("open", () => {
+      if (generation === socketGeneration) reconnectDelay = 5000;
+    });
+
+    socket.addEventListener("message", (event) => {
+      if (generation !== socketGeneration) return;
+      let msg;
+      try {
+        msg = JSON.parse(event.data);
+      } catch {
+        return;
+      }
+
+      if (msg.op === 1) {
+        window.clearInterval(heartbeatTimer);
+        const interval = Math.max(1000, Number(msg.d?.heartbeat_interval) || 30000);
+        const sendHeartbeat = () => {
+          try {
+            if (socket?.readyState === WebSocket.OPEN) {
+              socket.send(JSON.stringify({ op: 3 }));
+            }
+          } catch {
+            /* socket closed between check and send — close handler reconnects */
+          }
+        };
+        sendHeartbeat();
+        heartbeatTimer = window.setInterval(sendHeartbeat, interval);
+        try {
+          socket.send(JSON.stringify({ op: 2, d: { subscribe_to_id: userId } }));
+        } catch {
+          /* close handler reconnects */
+        }
+        return;
+      }
+
+      if (msg.op === 0 && (msg.t === "INIT_STATE" || msg.t === "PRESENCE_UPDATE")) {
+        const data = msg.d?.discord_user ? msg.d : msg.d?.[userId];
+        handleSocketData(data);
+      }
+    });
+
+    socket.addEventListener("close", () => {
+      if (generation !== socketGeneration) return;
+      window.clearInterval(heartbeatTimer);
+      heartbeatTimer = 0;
+      reconnectTimer = window.setTimeout(() => connectSocket(), reconnectDelay);
+      reconnectDelay = Math.min(reconnectDelay * 2, 60000);
+    });
+
+    socket.addEventListener("error", () => {
+      // Let close handle reconnecting; stay quiet on blocked/offline networks.
+      if (socket?.readyState === WebSocket.OPEN) socket.close();
+    });
+  };
+
   const cached = readCache();
   if (cached?.data) render(cached.data);
 
   fetchPresence();
+  connectSocket();
 
   const pollMs = Math.max(MIN_POLL, (Number(config.pollSeconds) || 30) * 1000);
   timer = window.setInterval(() => {
@@ -387,5 +479,10 @@
     if (!document.hidden && Date.now() - lastFetch > 10_000) fetchPresence();
   });
 
-  window.addEventListener("beforeunload", () => window.clearInterval(timer));
+  window.addEventListener("beforeunload", () => {
+    window.clearInterval(timer);
+    clearSocketTimers();
+    socketGeneration += 1;
+    if (socket && socket.readyState === WebSocket.OPEN) socket.close();
+  });
 })();

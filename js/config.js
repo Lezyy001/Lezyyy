@@ -59,12 +59,13 @@ window.SITE_CONFIG = {
   discord: {
     enabled: true,
     userId: "851394080130203678", // e.g. "94490510688792576"
-    pollSeconds: 15,            // how often the tag/status re-syncs (minimum 15s)
+    liveSync: true,             // Lanyard WebSocket: instant tag/status sync (REST poll is fallback)
+    pollSeconds: 15,            // REST fallback interval when WebSocket is unavailable (minimum 15s)
     showFlags: true,            // show real Discord badges from public_flags
     showAvatarDecoration: true, // show your real animated avatar decoration when equipped
-    preferPrimaryGuildTag: true, // use your real guild tag ("MRIX"); false pins customBadge ("MRX")
+    preferPrimaryGuildTag: true, // sync real server tag; hides when Discord hides it; false pins customBadge
     showGuildBadge: true,       // show Discord's real guild-tag badge image next to the tag
-    customBadge: "MRX",         // fallback chip when you have no primary server tag ("" hides it)
+    customBadge: "MRX",         // only used when preferPrimaryGuildTag is false ("" hides it)
     fallbackStatus: "Something doesn't feel right.",
   },
 
