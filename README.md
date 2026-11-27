@@ -174,15 +174,16 @@ whenever your Discord presence or server tag changes. A REST poll every 15
 seconds (`discord.pollSeconds`, with a cache-busting query) is the fallback if
 WebSockets are blocked, and the last successful result is cached in
 `localStorage`, so the card still shows something while offline. The server tag
-starts hidden and only appears once real Lanyard data arrives with
-`identity_enabled: true`. If you remove or disable the tag in Discord, it
-disappears from the site too — no stale placeholder. The tag is rendered as
-near-white Discord-style text tucked beside the name (no glass pill or glow)
-using Discord's real `guild-tag-badges` image for the server badge, with the
-lightning icon as fallback. Public badges are plain small icons and their names
-match Discord's actual badges (`1 << 17` is Early Verified Bot Developer,
-`1 << 18` is Certified Moderator). Before you join Lanyard the API returns
-`user_not_monitored`; the console prints the fix.
+is **not hardcoded**: the HTML chip starts empty and hidden, and the text comes
+straight from Lanyard's `discord_user.primary_guild.tag` whenever
+`identity_enabled: true`. If you change, remove or disable the tag in Discord,
+the site follows within one live update (or one REST poll) — no stale
+placeholder. Partial WebSocket updates that omit `primary_guild` keep the last
+known real tag rather than blanking it. The live tag is shown beside your name
+in the presence card as `MRIX` with Discord's real guild-tag badge icon loaded
+from the `guild-tag-badges` CDN (lightning icon fallback). The tag is not shown
+on the avatar. Before you join Lanyard the API returns `user_not_monitored`;
+the console prints the fix.
 
 All three avatars (intro gate, big profile one and the presence card) now sync to your
 Discord avatar, link to `https://discord.com/users/851394080130203678`, and show
@@ -192,10 +193,11 @@ Discord avatar cannot load or presence is unavailable. Set
 `discord.showAvatarDecoration: false` in `js/config.js` if you prefer no ring.
 
 Other card options in `js/config.js`: `liveSync` (set `false` for REST-only),
-`showFlags`, `showGuildBadge` (real CDN badge image), `preferPrimaryGuildTag`
-(`true` syncs your real server tag and hides it when Discord hides it — currently
-`MRIX`; set `false` to pin the `MRX` chip from the original design), `customBadge`
-(only used in pinned mode), and `fallbackStatus`.
+`showFlags` (currently `false`; set `true` and re-add a flags element to show
+public badges), `showGuildBadge` (real CDN badge icon beside the tag),
+`preferPrimaryGuildTag` (`true` syncs your real server tag and hides it when
+Discord hides it — currently `MRIX`; set `false` to pin the `MRX` chip from the
+original design), `customBadge` (only used in pinned mode), and `fallbackStatus`.
 
 ## Entry gate
 

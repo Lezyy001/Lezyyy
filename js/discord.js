@@ -22,7 +22,6 @@
     badgeImg: document.getElementById("dcBadgeImg"),
     badgeIcon: document.querySelector("#dcBadge .badge__icon"),
     badgeText: document.getElementById("dcBadgeText"),
-    flags: document.getElementById("dcFlags"),
     avatarLink: document.getElementById("avatarLink"),
     presenceAvatarLink: document.getElementById("dcAvatarLink"),
     avatarDeco: document.getElementById("avatarDeco"),
@@ -182,22 +181,31 @@
     };
   };
 
+  // Lanyard occasionally sends partial presence updates that omit primary_guild.
+  // Keep the last real guild so the tag does not flicker away on those updates;
+  // an explicit null / identity_enabled:false still hides it immediately.
+  let lastGuild = null;
+
+  const liveGuild = (user) => {
+    const guild = user?.primary_guild;
+    if (guild === undefined) return lastGuild; // field absent — partial update
+    lastGuild = guild && typeof guild === "object" ? guild : null;
+    return lastGuild;
+  };
+
   const serverTag = (user) => {
-    const guild = user.primary_guild;
-    // Discord only shows the guild tag when identity_enabled is exactly true.
-    // In sync mode, remove the tag completely when Discord removes it — no stale
-    // placeholder. The custom badge is only for explicitly pinned mode.
-    if (config.preferPrimaryGuildTag !== false) {
-      return guild && guild.identity_enabled === true && typeof guild.tag === "string"
-        ? guild.tag.trim()
-        : "";
-    }
-    return config.customBadge || "";
+    // In sync mode the tag always comes from Discord's real primary_guild data.
+    // customBadge is only used when pinned mode is explicitly requested.
+    if (config.preferPrimaryGuildTag === false) return config.customBadge || "";
+    const guild = liveGuild(user);
+    return guild?.identity_enabled === true && typeof guild.tag === "string"
+      ? guild.tag.trim()
+      : "";
   };
 
   const renderGuildBadge = (user) => {
     if (!el.badgeImg || !el.badgeIcon) return;
-    const guild = user.primary_guild;
+    const guild = liveGuild(user);
     const canShow = config.showGuildBadge !== false && guild?.identity_enabled === true &&
       guild.identity_guild_id && guild.badge;
 

@@ -836,26 +836,23 @@ body {
   text-overflow: ellipsis;
 }
 
-/* Discord-style server tag: near-white text beside the name, no glass pill. */
+/* Server tag: real Discord tag with its badge icon, beside the name. */
 .badge {
   flex: none;
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  margin-left: -2px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  padding: 2px 6px;
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  background: var(--glass);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1;
   color: #f2f3f5;
-  opacity: 0.9;
+  white-space: nowrap;
+  opacity: 0.92;
 }
 
 .badge__icon { color: #a8b9d6; }
