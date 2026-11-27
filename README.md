@@ -108,7 +108,8 @@ are served as static files with range requests supported by Vercel's CDN.
   below the icons opens `more.html` in a new tab with a short fade/pulse
   hand-off; edit that file to change the extra info page.
 - **Mouse info** — `more.html` shows just the black ATTACK SHARK R3 image and its
-  `.specs` list; edit the `<li>` items to change the spec list.
+  `.specs` list; edit the `<li>` items to change the spec list. It reuses tab 1's
+  `assets/background.mp4` background layers.
 - **Tooltips** — hover or keyboard-focus any social icon, the sound/player
   controls, or the `Cambodia` and views pills to see its name in a small glass
   tooltip (`Location`, `View people`, etc.). The text comes from `data-tip` in
