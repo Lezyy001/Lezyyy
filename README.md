@@ -111,10 +111,11 @@ are served as static files with range requests supported by Vercel's CDN.
   `js/main.js`. Tooltip spans are `aria-hidden`, so screen readers announce only
   the real label once.
 - **Scroll down / top** — the bouncing **Scroll down** cue links to `#more`;
-  the matching **Scroll top** cue there returns to `#top`. Both sections are
-  full-height, `html` uses smooth scrolling, and reduced-motion visitors get an
-  instant jump instead. Edit the text/chevron inside the `.scroll-more` anchors;
-  the quote itself lives in the `#more` section.
+  the matching **Scroll top** cue there returns to `#top`. The page uses CSS
+  scroll snapping, so one mouse-wheel scroll moves between the two sections and
+  no mid-scroll resting point is left. Reduced-motion visitors get instant
+  jumps. Edit the text/chevron inside the `.scroll-more` anchors; the quote
+  itself lives in the `#more` section.
 - **Music player** — drop MP3s in `assets/audio/` (e.g. `01.mp3`, `02.mp3`,
   `03.mp3`) and list them under `audio.tracks` in `js/config.js`. Each entry
   takes `title` and `src`; `duration` is only a fallback before metadata loads.
