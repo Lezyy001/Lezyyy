@@ -1016,23 +1016,171 @@ body {
   box-shadow: 0 10px 24px -14px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-.social-more.is-opening {
-  color: #fff;
-  opacity: 0.55;
-  transform: translateY(3px) scale(0.96);
-}
-
-.social-more.is-opening::after { animation: morePulse 0.55s ease-out; }
-.social-more.is-opening svg { animation: none; transform: translateY(3px); }
-
 @keyframes moreBounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(3px); }
 }
 
-@keyframes morePulse {
-  0% { opacity: 0.75; transform: scale(0.94); }
-  100% { opacity: 0; transform: scale(1.3); }
+/* More info slide -------------------------------------------------------- */
+
+.stage,
+.player,
+.sound {
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.45s;
+}
+
+.more-slide {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  overflow-y: auto;
+  background: rgba(3, 6, 13, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(36px);
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.45s;
+}
+
+body.more-open .more-slide {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+body.more-open .stage,
+body.more-open .player,
+body.more-open .sound {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.more-open .stage { transform: translateX(-28px); }
+
+.more-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  width: min(820px, 100%);
+  padding: 32px 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.more-slide .gallery {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+}
+
+.more-slide .gallery a {
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.more-slide .gallery a:is(:hover, :focus-visible) { transform: translateY(-4px) scale(1.02); }
+
+.more-slide .gallery img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.65));
+}
+
+.more-slide .gallery--keyboard img {
+  max-width: 340px;
+  filter: none;
+}
+
+.more-slide .gallery__tag {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.more-slide .specs {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  max-width: 260px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.more-slide .specs li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+}
+
+.more-slide .specs li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(168, 220, 255, 0.55);
+}
+
+.more-slide .back {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--glass);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s, transform 0.25s, border-color 0.25s;
+}
+
+.more-slide .back:is(:hover, :focus-visible) {
+  color: #fff;
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+@media (max-width: 700px) {
+  .more-card { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px; }
+  .more-slide .gallery img { max-width: 240px; }
+  .more-slide .gallery--keyboard img { max-width: 320px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-slide,
+  .stage,
+  .player,
+  .sound { transition: none; }
 }
 
 /* Icon tooltips ---------------------------------------------------------- */

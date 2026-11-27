@@ -27,18 +27,23 @@
     host.appendChild(tip);
   });
 
-  /* "More info" keeps the native new-tab behaviour and adds a short,
-     smooth hand-off animation on this page. */
-  const moreBtn = document.querySelector(".social-more");
-  if (moreBtn) {
-    moreBtn.addEventListener("click", (event) => {
-      if (reduceMotion || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      moreBtn.classList.remove("is-opening");
-      void moreBtn.offsetWidth;
-      moreBtn.classList.add("is-opening");
-      window.setTimeout(() => moreBtn.classList.remove("is-opening"), 600);
-    });
-  }
+  /* "More info" slides the gear panel in over the main stage — no new tab. */
+  const moreBtn = document.getElementById("moreBtn");
+  const moreSlide = document.getElementById("moreSlide");
+  const moreBack = document.getElementById("moreBack");
+
+  const setMoreOpen = (open) => {
+    document.body.classList.toggle("more-open", open);
+    moreBtn?.setAttribute("aria-expanded", String(open));
+    moreSlide?.setAttribute("aria-hidden", String(!open));
+    (open ? moreBack : moreBtn)?.focus({ preventScroll: true });
+  };
+
+  moreBtn?.addEventListener("click", () => setMoreOpen(true));
+  moreBack?.addEventListener("click", () => setMoreOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.body.classList.contains("more-open")) setMoreOpen(false);
+  });
 
   const glitchTargets = document.querySelectorAll(".name, .intro__label, .intro__avatar");
   if (glitchTargets.length && window.SITE_CONFIG?.glitchName !== false) {

@@ -107,7 +107,9 @@ are served as static files with range requests supported by Vercel's CDN.
   copying a block; `data-brand` picks the hover colour
   (`tiktok`, `discord`, `roblox`, `facebook`, `telegram`). The **More info** pill
   below the icons opens `more.html` in a new tab with a short fade/pulse
-  hand-off; edit that file to change the extra info page.
+  hand-off; the **More info** pill now slides the gear panel in over the main
+  stage inside the same page (no new tab), with a **Back** button / `Esc` to
+  return. `more.html` is kept only as a standalone fallback.
 - **Gear info** — `more.html` shows the black ATTACK SHARK R3 (left) and the
   black AULA WIN68 HE keyboard (right), each with its own `.specs` list. Edit
   the `<li>` items to change either spec list. It reuses tab 1's

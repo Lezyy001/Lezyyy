@@ -185,14 +185,56 @@
       </a>
     </nav>
 
-    <a class="social-more" href="more.html" target="_blank" rel="noopener" aria-label="More info">
+    <button class="social-more" id="moreBtn" type="button" aria-label="More info" aria-expanded="false" aria-controls="moreSlide">
       <span>More info</span>
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m6 9 6 6 6-6" />
       </svg>
-    </a>
+    </button>
   </main>
+
+  <!-- ===== More info slide ===== -->
+  <section class="more-slide" id="moreSlide" aria-hidden="true" aria-label="More info">
+    <div class="more-card">
+      <div class="gallery gallery--mouse">
+        <a href="https://attackshark.com/products/attack-shark-r3-magnesium-alloy-wireless-gaming-mouse?variant=48284976513322" target="_blank" rel="noopener noreferrer" aria-label="View ATTACK SHARK R3 black mouse">
+          <img src="assets/mouse-black.png" alt="ATTACK SHARK R3 magnesium alloy wireless gaming mouse in black" width="800" height="800" />
+        </a>
+        <span class="gallery__tag">ATTACK SHARK R3 &middot; BLACK</span>
+
+        <ul class="specs">
+          <li>46g Ultra-light</li>
+          <li>Magnesium Alloy</li>
+          <li>PAW3395 Gaming Sensor</li>
+          <li>Tri-modes Connection</li>
+          <li>80 Million Clicks</li>
+          <li>TTC Encoder</li>
+          <li>Self-developed Driver</li>
+          <li>Smart Sleep</li>
+          <li>Ergonomic Design</li>
+        </ul>
+      </div>
+
+      <div class="gallery gallery--keyboard">
+        <a href="https://www.aulagaming.com/products/aula-win68-he?variant=43561186459741" target="_blank" rel="noopener noreferrer" aria-label="View AULA WIN68 HE black keyboard">
+          <img src="assets/keyboard-black.png" alt="AULA WIN68 HE magnetic gaming keyboard in black" width="680" height="299" />
+        </a>
+        <span class="gallery__tag">AULA WIN68 HE &middot; BLACK</span>
+
+        <ul class="specs">
+          <li>60% layout with 68 keys</li>
+          <li>Hall Effect magnetic switches</li>
+          <li>Hot-swappable magnetic sockets</li>
+          <li>8000Hz polling rate, ultra-low latency</li>
+          <li>USB-C wired connection</li>
+          <li>South-facing RGB lighting</li>
+        </ul>
+      </div>
+
+      <button class="back" id="moreBack" type="button">&larr; Back</button>
+    </div>
+  </section>
 
   <!-- ===== Music player ===== -->
   <audio id="audioEl" preload="metadata" loop hidden></audio>
