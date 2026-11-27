@@ -969,6 +969,36 @@ body {
 .social[data-brand="facebook"] { --brand: #4d94ff; }
 .social[data-brand="telegram"] { --brand: #2aabee; }
 
+.social-more {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 14px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.25s, border-color 0.25s, box-shadow 0.3s;
+}
+
+.social-more svg { animation: moreBounce 1.6s ease-in-out infinite; }
+
+.social-more:is(:hover, :focus-visible) {
+  color: #fff;
+  transform: translateY(2px);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 10px 24px -14px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@keyframes moreBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
 /* Icon tooltips ---------------------------------------------------------- */
 
 .tip {
@@ -998,6 +1028,7 @@ body {
 }
 
 .social::before,
+.social-more::before,
 .sound::before,
 .ctrl::before,
 .volume__btn::before {
@@ -1019,6 +1050,7 @@ body {
 
 .pill:is(:hover, :focus, :focus-visible) .tip,
 .social:is(:hover, :focus, :focus-visible) .tip,
+.social-more:is(:hover, :focus, :focus-visible) .tip,
 .sound:is(:hover, :focus, :focus-visible) .tip,
 .ctrl:is(:hover, :focus, :focus-visible) .tip,
 .volume__btn:is(:hover, :focus, :focus-visible) .tip {
@@ -1027,6 +1059,7 @@ body {
 }
 
 .social:is(:hover, :focus, :focus-visible)::before,
+.social-more:is(:hover, :focus, :focus-visible)::before,
 .sound:is(:hover, :focus, :focus-visible)::before,
 .ctrl:is(:hover, :focus, :focus-visible)::before,
 .volume__btn:is(:hover, :focus, :focus-visible)::before {

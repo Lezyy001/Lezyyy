@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#03060d" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="More info and links for lzyyy." />
+  <title>More info — lezyyy</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #03060d;
+      --accent: #a8dcff;
+      --text: #e9f2ff;
+      --muted: rgba(197, 214, 238, 0.7);
+      --glass: rgba(255, 255, 255, 0.055);
+      --glass-border: rgba(255, 255, 255, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100dvh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 110, 190, 0.28), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(12, 32, 70, 0.9), transparent 60%),
+        var(--bg);
+    }
+
+    .card {
+      width: min(440px, 100%);
+      padding: 32px 28px;
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.6rem, 7vw, 2.1rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .bio { margin: 10px 0 0; color: var(--muted); font-size: 14px; letter-spacing: 0.08em; }
+
+    .pill {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 12px;
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .links { display: grid; gap: 8px; margin: 28px 0 24px; text-align: left; }
+
+    .links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      text-decoration: none;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s;
+    }
+
+    .links a:hover,
+    .links a:focus-visible {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: rgba(168, 220, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .links strong { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    .links span { color: var(--muted); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; }
+
+    .back {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .back:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>More info</h1>
+    <p class="bio">UNKNOWN 001</p>
+    <span class="pill">Cambodia</span>
+
+    <div class="links">
+      <a href="https://tiktok.com/@urfav_lezyy" target="_blank" rel="noopener noreferrer">
+        <strong>TikTok</strong><span>@urfav_lezyy</span>
+      </a>
+      <a href="https://discord.com/users/851394080130203678" target="_blank" rel="noopener noreferrer">
+        <strong>Discord</strong><span>stilllost</span>
+      </a>
+      <a href="https://www.roblox.com/users/10204666646/profile" target="_blank" rel="noopener noreferrer">
+        <strong>Roblox</strong><span>10204666646</span>
+      </a>
+      <a href="https://web.facebook.com/lezyy.19Dec" target="_blank" rel="noopener noreferrer">
+        <strong>Facebook</strong><span>lezyy.19Dec</span>
+      </a>
+      <a href="https://t.me/whotfislezyy" target="_blank" rel="noopener noreferrer">
+        <strong>Telegram</strong><span>@whotfislezyy</span>
+      </a>
+    </div>
+
+    <a class="back" href="index.html">&larr; Back to home</a>
+  </main>
+</body>
+</html>
