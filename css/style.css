@@ -1079,6 +1079,33 @@ body.more-open .stage { transform: translateX(-28px); }
   text-align: center;
 }
 
+.more-title {
+  position: relative;
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.6vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-shadow: 0 0 16px rgba(175, 220, 255, 0.5), 0 0 40px rgba(90, 150, 255, 0.3);
+}
+
+.more-title::before,
+.more-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.more-title::before { color: #ff7ad9; animation: glitchA 2.6s infinite steps(1); }
+.more-title::after { color: #7de9ff; animation: glitchB 3.1s infinite steps(1); }
+
 .more-slide .gallery {
   display: grid;
   place-items: center;
@@ -1181,6 +1208,8 @@ body.more-open .stage { transform: translateX(-28px); }
   .stage,
   .player,
   .sound { transition: none; }
+  .more-title::before,
+  .more-title::after { animation: none; }
 }
 
 /* Icon tooltips ---------------------------------------------------------- */
