@@ -971,15 +971,7 @@ body {
 }
 
 .more__card {
-  width: min(640px, 100%);
-  padding: 38px 34px;
-  border-radius: 24px;
-  background:
-    radial-gradient(90% 140% at 12% 0%, rgba(168, 220, 255, 0.18), transparent 72%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.75);
+  width: min(680px, 100%);
 }
 
 .more__quote {
@@ -1367,7 +1359,6 @@ body {
   .more { padding: 86px 16px 148px; }
 
   .scroll-more { bottom: max(94px, calc(env(safe-area-inset-bottom) + 80px)); }
-  .more__card { padding: 26px 20px 24px; }
 
   .avatar-wrap { width: 100px; height: 100px; }
   .avatar { width: 86px; height: 86px; }
