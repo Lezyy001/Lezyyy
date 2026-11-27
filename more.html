@@ -35,7 +35,11 @@
     }
 
     .card {
-      width: min(440px, 100%);
+      display: grid;
+      grid-template-columns: minmax(150px, 0.85fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: 30px;
+      width: min(760px, 100%);
       padding: 32px 28px;
       border: 1px solid var(--glass-border);
       border-radius: 22px;
@@ -43,8 +47,42 @@
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
       box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      text-align: center;
       animation: fadeUp 0.5s ease-out both;
+    }
+
+    .gallery {
+      display: grid;
+      place-items: center;
+      gap: 12px;
+    }
+
+    .gallery a {
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery a:hover,
+    .gallery a:focus-visible { transform: translateY(-4px) scale(1.02); }
+
+    .gallery img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.65));
+    }
+
+    .gallery__tag {
+      color: var(--muted);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 700px) {
+      .card { grid-template-columns: 1fr; gap: 20px; }
+      .gallery img { max-width: 200px; }
     }
 
     @keyframes fadeUp {
@@ -117,29 +155,38 @@
 </head>
 <body>
   <main class="card">
-    <h1>More info</h1>
-    <p class="bio">UNKNOWN 001</p>
-    <span class="pill">Cambodia</span>
-
-    <div class="links">
-      <a href="https://tiktok.com/@urfav_lezyy" target="_blank" rel="noopener noreferrer">
-        <strong>TikTok</strong><span>@urfav_lezyy</span>
+    <div class="gallery">
+      <a href="https://attackshark.com/products/attack-shark-r3-magnesium-alloy-wireless-gaming-mouse?variant=48284976513322" target="_blank" rel="noopener noreferrer" aria-label="View ATTACK SHARK R3 black mouse">
+        <img src="assets/mouse-black.jpg" alt="ATTACK SHARK R3 magnesium alloy wireless gaming mouse in black" width="800" height="800" />
       </a>
-      <a href="https://discord.com/users/851394080130203678" target="_blank" rel="noopener noreferrer">
-        <strong>Discord</strong><span>stilllost</span>
-      </a>
-      <a href="https://www.roblox.com/users/10204666646/profile" target="_blank" rel="noopener noreferrer">
-        <strong>Roblox</strong><span>10204666646</span>
-      </a>
-      <a href="https://web.facebook.com/lezyy.19Dec" target="_blank" rel="noopener noreferrer">
-        <strong>Facebook</strong><span>lezyy.19Dec</span>
-      </a>
-      <a href="https://t.me/whotfislezyy" target="_blank" rel="noopener noreferrer">
-        <strong>Telegram</strong><span>@whotfislezyy</span>
-      </a>
+      <span class="gallery__tag">ATTACK SHARK R3 &middot; BLACK</span>
     </div>
 
-    <a class="back" href="index.html">&larr; Back to home</a>
+    <div class="content">
+      <h1>More info</h1>
+      <p class="bio">UNKNOWN 001</p>
+      <span class="pill">Cambodia</span>
+
+      <div class="links">
+        <a href="https://tiktok.com/@urfav_lezyy" target="_blank" rel="noopener noreferrer">
+          <strong>TikTok</strong><span>@urfav_lezyy</span>
+        </a>
+        <a href="https://discord.com/users/851394080130203678" target="_blank" rel="noopener noreferrer">
+          <strong>Discord</strong><span>stilllost</span>
+        </a>
+        <a href="https://www.roblox.com/users/10204666646/profile" target="_blank" rel="noopener noreferrer">
+          <strong>Roblox</strong><span>10204666646</span>
+        </a>
+        <a href="https://web.facebook.com/lezyy.19Dec" target="_blank" rel="noopener noreferrer">
+          <strong>Facebook</strong><span>lezyy.19Dec</span>
+        </a>
+        <a href="https://t.me/whotfislezyy" target="_blank" rel="noopener noreferrer">
+          <strong>Telegram</strong><span>@whotfislezyy</span>
+        </a>
+      </div>
+
+      <a class="back" href="index.html">&larr; Back to home</a>
+    </div>
   </main>
 </body>
 </html>
