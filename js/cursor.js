@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Cursor trail
-   A spring-based, multi-ribbon canvas trail that follows the pointer.
-   Based on the "Canvas" cursor effect from frail.lol.
+   Cursor trail — synced with the canvas cursor on raiden48.xyz
+   Spring-linked ribbons follow the pointer through a full-screen canvas.
    Configure it under SITE_CONFIG.cursor in js/config.js.
    ========================================================================== */
 
@@ -11,11 +10,11 @@
   const defaults = {
     enabled: true,
     color: "#ffffff",
-    trails: 20,          // number of ribbons (more = denser glow)
-    size: 50,            // nodes per ribbon (higher = longer tail)
-    friction: 0.5,       // how quickly a ribbon settles
-    dampening: 0.25,     // how strongly nodes pull on each other
-    tension: 0.98,       // spring falloff along a ribbon
+    trails: 20,
+    size: 50,
+    friction: 0.5,
+    dampening: 0.25,
+    tension: 0.98,
     respectReducedMotion: false,
   };
 
@@ -39,46 +38,95 @@
 
   const count = Math.max(1, Math.floor(cfg.trails));
   const nodesPerTrail = Math.max(2, Math.floor(cfg.size));
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let pointerSeen = false;
+  let running = false;
+  let frame = 0;
+
   const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   const ribbons = [];
-  let frame = 0;
-  let started = false;
 
-  function Node() {
-    this.x = 0;
-    this.y = 0;
-    this.vx = 0;
-    this.vy = 0;
+  function viewportSize() {
+    return {
+      width: Math.max(
+        1,
+        window.innerWidth ||
+          document.documentElement.clientWidth ||
+          window.visualViewport?.width ||
+          1
+      ),
+      height: Math.max(
+        1,
+        window.innerHeight ||
+          document.documentElement.clientHeight ||
+          window.visualViewport?.height ||
+          1
+      ),
+    };
   }
 
-  function Ribbon(index) {
-    this.spring = 0.4 + (index / count) * 0.025;
-    this.friction = cfg.friction + Math.random() * 0.01 - 0.002;
-    this.nodes = [];
-    for (let i = 0; i < nodesPerTrail; i++) {
-      const node = new Node();
-      node.x = pointer.x;
-      node.y = pointer.y;
-      this.nodes.push(node);
+  function resize() {
+    const next = viewportSize();
+    const scaleX = width ? next.width / width : 1;
+    const scaleY = height ? next.height / height : 1;
+
+    width = next.width;
+    height = next.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    ribbons.forEach((ribbon) => {
+      ribbon.nodes.forEach((node) => {
+        node.x *= scaleX;
+        node.y *= scaleY;
+        node.vx *= scaleX;
+        node.vy *= scaleY;
+      });
+    });
+
+    if (pointerSeen) {
+      pointer.x = Math.min(width, Math.max(0, pointer.x * scaleX));
+      pointer.y = Math.min(height, Math.max(0, pointer.y * scaleY));
+    } else {
+      pointer.x = width / 2;
+      pointer.y = height / 2;
     }
   }
 
+  function makeNode() {
+    return { x: pointer.x, y: pointer.y, vx: 0, vy: 0 };
+  }
+
+  function Ribbon(index) {
+    this.spring = 0.4 + (index / count) * 0.025 + 0.1 * Math.random() - 0.02;
+    this.friction = cfg.friction + 0.01 * Math.random() - 0.002;
+    this.nodes = [];
+    for (let i = 0; i < nodesPerTrail; i += 1) this.nodes.push(makeNode());
+  }
+
   Ribbon.prototype.update = function () {
-    const nodes = this.nodes;
     let spring = this.spring;
+    const nodes = this.nodes;
     const head = nodes[0];
 
     head.vx += (pointer.x - head.x) * spring;
     head.vy += (pointer.y - head.y) * spring;
 
-    for (let i = 0; i < nodes.length; i++) {
+    for (let i = 0; i < nodes.length; i += 1) {
       const node = nodes[i];
       if (i > 0) {
-        const prev = nodes[i - 1];
-        node.vx += (prev.x - node.x) * spring;
-        node.vy += (prev.y - node.y) * spring;
-        node.vx += prev.vx * cfg.dampening;
-        node.vy += prev.vy * cfg.dampening;
+        const previous = nodes[i - 1];
+        node.vx += (previous.x - node.x) * spring;
+        node.vy += (previous.y - node.y) * spring;
+        node.vx += previous.vx * cfg.dampening;
+        node.vy += previous.vy * cfg.dampening;
       }
       node.vx *= this.friction;
       node.vy *= this.friction;
@@ -93,7 +141,7 @@
     ctx.beginPath();
     ctx.moveTo(nodes[0].x, nodes[0].y);
 
-    for (let i = 1, last = nodes.length - 2; i < last; i++) {
+    for (let i = 1, secondLast = nodes.length - 2; i < secondLast; i += 1) {
       const node = nodes[i];
       const next = nodes[i + 1];
       ctx.quadraticCurveTo(
@@ -111,84 +159,81 @@
     ctx.closePath();
   };
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
   function render() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    if (!running) return;
+
+    ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "screen";
     ctx.strokeStyle = cfg.color;
-    ctx.globalAlpha = 0.35;
 
-    for (let i = 0; i < ribbons.length; i++) {
+    for (let i = 0; i < ribbons.length; i += 1) {
+      const ribbon = ribbons[i];
+      ribbon.update();
       ctx.lineWidth = 1.6 - (i / count) * 1.2;
-      ribbons[i].update();
-      ribbons[i].draw();
+      ctx.globalAlpha = 0.35;
+      ribbon.draw();
     }
 
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
     frame = window.requestAnimationFrame(render);
   }
 
   function setPointer(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
     pointer.x = x;
     pointer.y = y;
-    if (started) return;
-    started = true;
-    for (let i = 0; i < count; i++) ribbons.push(new Ribbon(i));
-    frame = window.requestAnimationFrame(render);
+    pointerSeen = true;
   }
 
-  function stop() {
-    if (!frame) return;
-    window.cancelAnimationFrame(frame);
-    frame = 0;
+  function setPointerEvent(event) {
+    setPointer(Number(event.clientX), Number(event.clientY));
+  }
+
+  function setTouchPointer(event) {
+    const touch = event.touches?.[0] || event.changedTouches?.[0];
+    if (touch) setPointer(touch.clientX, touch.clientY);
   }
 
   function start() {
-    if (started && !frame && !document.hidden) {
-      frame = window.requestAnimationFrame(render);
+    if (!ribbons.length) {
+      for (let i = 0; i < count; i += 1) ribbons.push(new Ribbon(i));
+    }
+    if (running) return;
+    running = true;
+    if (!frame) frame = window.requestAnimationFrame(render);
+  }
+
+  function pause() {
+    running = false;
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
     }
   }
 
-  window.addEventListener(
-    "mousemove",
-    function (event) {
-      setPointer(event.clientX, event.clientY);
-    },
-    { passive: true }
-  );
+  function resume() {
+    if (!running && ribbons.length) start();
+  }
 
-  window.addEventListener(
-    "touchstart",
-    function (event) {
-      if (event.touches.length) {
-        setPointer(event.touches[0].clientX, event.touches[0].clientY);
-      }
-    },
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "touchmove",
-    function (event) {
-      if (event.touches.length) {
-        setPointer(event.touches[0].clientX, event.touches[0].clientY);
-      }
-    },
-    { passive: true }
-  );
+  window.addEventListener("pointermove", setPointerEvent, { passive: true });
+  window.addEventListener("pointerdown", setPointerEvent, { passive: true });
+  window.addEventListener("pointerover", setPointerEvent, { passive: true });
+  window.addEventListener("mousemove", setPointerEvent, { passive: true });
+  window.addEventListener("touchstart", setTouchPointer, { passive: true });
+  window.addEventListener("touchmove", setTouchPointer, { passive: true });
 
   window.addEventListener("resize", resize, { passive: true });
-  window.addEventListener("blur", stop);
-  window.addEventListener("focus", start);
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stop();
-    else start();
+  window.addEventListener("orientationchange", resize, { passive: true });
+  window.visualViewport?.addEventListener("resize", resize, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pause();
+    else resume();
   });
+  window.addEventListener("focus", resume);
+  window.addEventListener("blur", pause);
 
   resize();
+  start();
 })();
