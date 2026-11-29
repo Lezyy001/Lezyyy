@@ -26,6 +26,8 @@
 
   const canvas = document.getElementById("cursorTrail");
   if (!cfg.enabled || !canvas || !canvas.getContext) return;
+  // Desktop / mouse pointers only — no trail on phones or touch devices.
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (
     cfg.respectReducedMotion &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -190,11 +192,6 @@
     setPointer(Number(event.clientX), Number(event.clientY));
   }
 
-  function setTouchPointer(event) {
-    const touch = event.touches?.[0] || event.changedTouches?.[0];
-    if (touch) setPointer(touch.clientX, touch.clientY);
-  }
-
   function start() {
     if (!ribbons.length) {
       for (let i = 0; i < count; i += 1) ribbons.push(new Ribbon(i));
@@ -220,8 +217,6 @@
   window.addEventListener("pointerdown", setPointerEvent, { passive: true });
   window.addEventListener("pointerover", setPointerEvent, { passive: true });
   window.addEventListener("mousemove", setPointerEvent, { passive: true });
-  window.addEventListener("touchstart", setTouchPointer, { passive: true });
-  window.addEventListener("touchmove", setTouchPointer, { passive: true });
 
   window.addEventListener("resize", resize, { passive: true });
   window.addEventListener("orientationchange", resize, { passive: true });

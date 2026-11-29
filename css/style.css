@@ -1729,10 +1729,14 @@ body.more-open .stage { transform: translateX(-28px); }
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: block;
+  display: none;
   width: 100vw;
   height: 100vh;
   pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-trail { display: block; }
 }
 
 /* The name glitch is JS-driven, so it is unaffected by reduced motion. */

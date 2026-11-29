@@ -217,11 +217,12 @@ press play.
 
 ## Cursor trail
 
-A custom cursor trail overlays the page: 20 spring-driven white ribbons follow
-the pointer. It's synced with the canvas cursor on raiden48.xyz (the "Canvas"
-cursor effect from frail.lol), with pointer/touch events, immediate start, and
-resize handling. The normal system cursor stays visible, and the trail is
-`pointer-events: none`, so nothing on the page becomes harder to click.
+A desktop-only cursor trail overlays the page: 20 spring-driven white ribbons
+follow the mouse pointer. It's synced with the canvas cursor on raiden48.xyz
+(the "Canvas" cursor effect from frail.lol), with immediate start and resize
+handling. Touch phones/tablets skip it entirely. The normal system cursor stays
+visible, and the trail is `pointer-events: none`, so nothing on the page becomes
+harder to click.
 
 Tune it under `cursor` in `js/config.js`:
 
