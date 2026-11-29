@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
    * Cursor trail — spring-based ribbons that follow the pointer.
    */
   cursor: {
-    enabled: true,            // show the trail on desktop/mouse pointers only
+    enabled: true,            // show the trail on desktop and touch screens
     color: "#ffffff",         // ribbon colour
     trails: 20,               // number of ribbons (more = denser glow)
     size: 50,                 // nodes per ribbon (higher = longer tail)
