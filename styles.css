@@ -201,7 +201,7 @@ pre { margin: 0; }
 .nav__menu::after {
   content: "";
   position: absolute;
-  left: var(--ind-left, 0);
+  left: 0;
   bottom: -6px;
   width: var(--ind-width, 0);
   height: 2px;
@@ -209,7 +209,12 @@ pre { margin: 0; }
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
   box-shadow: 0 0 12px var(--accent-glow);
   opacity: var(--ind-opacity, 0);
-  transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+  transform: translateX(var(--ind-left, 0));
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+  will-change: transform, width;
   pointer-events: none;
 }
 .nav__link {
