@@ -83,6 +83,17 @@
 
   // ---------- Active nav link ----------
   const sections = Array.from(document.querySelectorAll("section[id]"));
+  const navMenu = document.getElementById("nav-menu");
+  const moveIndicator = (link) => {
+    if (!navMenu) return;
+    if (!link || !link.offsetWidth) {
+      navMenu.style.setProperty("--ind-opacity", "0");
+      return;
+    }
+    navMenu.style.setProperty("--ind-left", `${link.offsetLeft}px`);
+    navMenu.style.setProperty("--ind-width", `${link.offsetWidth}px`);
+    navMenu.style.setProperty("--ind-opacity", "1");
+  };
   const setActiveLink = () => {
     const offset = 140;
     let currentId = sections.length ? sections[0].id : "";
@@ -91,13 +102,27 @@
         currentId = section.id;
       }
     }
+    let activeLink = null;
     navLinks.forEach((link) => {
       const isActive = link.getAttribute("href") === `#${currentId}`;
       link.classList.toggle("active", isActive);
+      if (isActive) activeLink = link;
     });
+    moveIndicator(activeLink);
   };
   window.addEventListener("scroll", setActiveLink, { passive: true });
   setActiveLink();
+
+  // Indicator follows the hovered item, then glides back to the active one
+  navLinks.forEach((link) => {
+    link.addEventListener("mouseenter", () => moveIndicator(link));
+  });
+  if (navMenu) {
+    navMenu.addEventListener("mouseleave", () => {
+      moveIndicator(navLinks.find((link) => link.classList.contains("active")));
+    });
+  }
+  window.addEventListener("resize", setActiveLink);
 
   // ---------- Back to top ----------
   backToTop.addEventListener("click", () => {
