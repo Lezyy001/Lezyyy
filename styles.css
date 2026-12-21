@@ -561,10 +561,10 @@ pre { margin: 0; }
 }
 
 /* Bigger, even lettering for the gear section */
-#about .eyebrow {
+#mygear .eyebrow {
   letter-spacing: 0.24em;
 }
-#about .section__title {
+#mygear .section__title {
   font-size: clamp(2.2rem, 5.2vw, 3.6rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1412,7 +1412,7 @@ pre { margin: 0; }
 }
 
 /* MY GEAR: no underline below the title */
-#about .section__title::after {
+#mygear .section__title::after {
   display: none;
 }
 
@@ -1438,7 +1438,7 @@ pre { margin: 0; }
 }
 
 /* MY GEAR: all uppercase */
-#about {
+#mygear {
   text-transform: uppercase;
 }
 
