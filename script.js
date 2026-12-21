@@ -85,11 +85,9 @@
   const sections = Array.from(document.querySelectorAll("section[id]"));
   const setActiveLink = () => {
     const offset = 140;
-    let currentId = "";
+    let currentId = sections.length ? sections[0].id : "";
     for (const section of sections) {
-      const top = section.offsetTop - offset;
-      const bottom = top + section.offsetHeight;
-      if (window.scrollY >= top && window.scrollY < bottom) {
+      if (window.scrollY >= section.offsetTop - offset) {
         currentId = section.id;
       }
     }
