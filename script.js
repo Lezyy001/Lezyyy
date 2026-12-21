@@ -98,6 +98,8 @@
     const offset = 140;
     let currentId = sections.length ? sections[0].id : "";
     for (const section of sections) {
+      // Skip sections hidden on this device (e.g. METHOD on phones).
+      if (!section.offsetParent) continue;
       if (window.scrollY >= section.offsetTop - offset) {
         currentId = section.id;
       }
