@@ -102,6 +102,12 @@
         currentId = section.id;
       }
     }
+    // At the very bottom, always activate the last slide.
+    const atBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atBottom && sections.length) {
+      currentId = sections[sections.length - 1].id;
+    }
     let activeLink = null;
     navLinks.forEach((link) => {
       const isActive = link.getAttribute("href") === `#${currentId}`;
@@ -111,6 +117,11 @@
     moveIndicator(activeLink);
   };
   window.addEventListener("scroll", setActiveLink, { passive: true });
+  window.addEventListener("load", setActiveLink);
+  window.addEventListener("hashchange", setActiveLink);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(setActiveLink);
+  }
   setActiveLink();
 
   // Indicator follows the hovered item, then glides back to the active one
@@ -314,6 +325,7 @@
       const data = event.data;
       if (data && data.type === "jejemethod:height" && Number(data.height) > 0) {
         embedFrame.style.height = `${Math.ceil(Number(data.height))}px`;
+        setActiveLink();
       }
     });
   }
