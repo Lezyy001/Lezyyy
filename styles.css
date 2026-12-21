@@ -1411,6 +1411,11 @@ pre { margin: 0; }
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
 }
 
+/* MY GEAR: no underline below the title */
+#about .section__title::after {
+  display: none;
+}
+
 /* Back-to-top gets the accent treatment */
 .back-to-top {
   background: linear-gradient(135deg, #8b5cf6, #6366f1);
