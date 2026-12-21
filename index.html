@@ -24,26 +24,6 @@
         <span class="brand__name">Lezyy</span>
       </a>
 
-      <div class="sound-wrap" id="soundWrap">
-        <button class="sound is-off" id="soundBtn" type="button" aria-label="Sound volume" aria-pressed="false" aria-expanded="false" aria-controls="volumePop">
-          <svg class="sound__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path class="sound__speaker" d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/>
-            <path class="sound__wave sound__wave--1" d="M14.5 9.5a3.5 3.5 0 0 1 0 5"/>
-            <path class="sound__wave sound__wave--2" d="M17 7a7 7 0 0 1 0 10"/>
-            <path class="sound__wave sound__wave--3" d="M19.5 4.5a10.5 10.5 0 0 1 0 15"/>
-          </svg>
-        </button>
-
-        <div class="volume-pop" id="volumePop" role="group" aria-label="Volume control">
-          <button class="volume-pop__mute" id="volumeMute" type="button" aria-label="Mute" aria-pressed="false">
-            <svg class="volume-pop__wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-            <svg class="volume-pop__muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
-          </button>
-          <input class="volume-pop__range" id="volumeRange" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Music volume" />
-          <span class="volume-pop__value" id="volumeValue">80%</span>
-        </div>
-      </div>
-
       <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
@@ -202,9 +182,6 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">
     <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-
-  <!-- Background audio -->
-  <audio id="audioEl" autoplay preload="auto" loop hidden src="assets/audio/01.mp3"></audio>
 
   <script src="script.js?v=3"></script>
 </body>
