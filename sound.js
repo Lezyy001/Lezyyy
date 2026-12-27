@@ -3,9 +3,8 @@
  * A generative Web Audio soundtrack + UI sound effects that follow the site:
  *   - spacey pad chords, sub bass, shimmer arpeggio, soft pulse and reverb
  *   - the chord progression, arpeggio and brightness change per section
- *   - scrolling speeds up a warp wind and opens the filters (pairs with bg3d.js)
  *   - the pointer gently pans the mix
- *   - hover ticks, click chimes, section transitions and a welcome arpeggio
+ *   - hover ticks, click chimes and a welcome arpeggio
  * No audio files, no libraries. One click on the speaker stops the music,
  * another click continues it — the on/off choice is remembered in localStorage.
  */
@@ -95,7 +94,6 @@
 
   const SECTION_MODES = { aboutme: "hero", method: "method", community: "community", mygear: "gear" };
   const MODE_CUTOFF = { hero: 880, method: 760, community: 1020, gear: 900 };
-  const SECTION_CHIME = { hero: [74, 81], method: [74, 76], community: [77, 84], gear: [74, 81, 86] };
 
   // ---------- Runtime state ----------
   let ctx = null;
@@ -106,10 +104,6 @@
     timer: 0,
     nextBar: 0,
     songBar: 0,
-    lastY: 0,
-    lastT: 0,
-    warp: 0,
-    vel: 0,
     panX: 0,
     lastHoverEl: null,
     hoverAt: 0,
@@ -122,7 +116,6 @@
   let padFilter, padOut, padVerb, arpBus, arpDelay, arpVerb;
   let delayL, delayR, fbA, fbB, delayInput, delayOut, delayVerb;
   let reverb, reverbOut;
-  let windSrc, windFilter, windGain, windVerb;
   let sfxDelay, sfxVerb;
 
   // ---------- Gain helpers ----------
@@ -267,35 +260,6 @@
     sfxVerb = ctx.createGain();
     sfxVerb.gain.value = 0.35;
     sfxVerb.connect(reverb);
-
-    // Space wind: layered pink-ish noise, gain + pitch follow scroll speed
-    const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    const nd = noiseBuf.getChannelData(0);
-    let b0 = 0, b1 = 0, b2 = 0;
-    for (let i = 0; i < nd.length; i++) {
-      const w = Math.random() * 2 - 1;
-      b0 = 0.99765 * b0 + w * 0.099046;
-      b1 = 0.963 * b1 + w * 0.2965164;
-      b2 = 0.57 * b2 + w * 1.0526913;
-      nd[i] = (b0 + b1 + b2 + w * 0.1848) * 0.3;
-    }
-    windSrc = ctx.createBufferSource();
-    windSrc.buffer = noiseBuf;
-    windSrc.loop = true;
-    windFilter = ctx.createBiquadFilter();
-    windFilter.type = "bandpass";
-    windFilter.frequency.value = 560;
-    windFilter.Q.value = 0.65;
-    windGain = ctx.createGain();
-    windGain.gain.value = 0.06;
-    windSrc.connect(windFilter);
-    windFilter.connect(windGain);
-    windGain.connect(musicBus);
-    windVerb = ctx.createGain();
-    windVerb.gain.value = 0.45;
-    windGain.connect(windVerb);
-    windVerb.connect(reverb);
-    windSrc.start();
   };
 
   // ---------- Voices ----------
@@ -507,14 +471,7 @@
     });
   }
 
-  function playSectionChime(mode) {
-    if (!audible()) return;
-    const t = ctx.currentTime + 0.04;
-    const notes = SECTION_CHIME[mode] || SECTION_CHIME.hero;
-    notes.forEach((m, i) => chime(midiToFreq(m), t + i * 0.075, 0.03, 1.6, "sine", 0.6));
-  }
-
-  // ---------- Scheduler + synced mix ----------
+  // ---------- Scheduler + section mix ----------
   function tick() {
     if (!ctx || !S.started) return;
     if (document.hidden || ctx.state !== "running") return;
@@ -529,22 +486,9 @@
       guard += 1;
     }
 
-    // Scroll → warp (mirrors the 3D starfield boost)
-    const tNow = performance.now();
-    const dt = Math.max(0.016, (tNow - S.lastT) / 1000);
-    S.lastT = tNow;
-    const y = window.scrollY || window.pageYOffset || 0;
-    const rawV = (y - S.lastY) / dt;
-    S.lastY = y;
-    S.vel += (rawV - S.vel) * Math.min(1, dt * 8);
-    const targetWarp = clamp(Math.abs(S.vel) / 2000, 0, 1.4);
-    S.warp += (targetWarp - S.warp) * Math.min(1, dt * 6);
-    if (S.warp < 0.001) S.warp = 0;
-
-    const cutoff = (MODE_CUTOFF[S.mode] || MODE_CUTOFF.hero) + S.warp * 950 + Math.sin(now * 0.19) * 120;
+    // Section brightness + gentle pointer pan (scroll has no sound of its own)
+    const cutoff = (MODE_CUTOFF[S.mode] || MODE_CUTOFF.hero) + Math.sin(now * 0.19) * 120;
     padFilter.frequency.setTargetAtTime(cutoff, now, 0.18);
-    windFilter.frequency.setTargetAtTime(560 + S.warp * 2100, now, 0.14);
-    windGain.gain.setTargetAtTime(0.06 + S.warp * 0.22, now, 0.16);
     if (scenePan) scenePan.pan.setTargetAtTime(S.panX * 0.22, now, 0.3);
   }
 
@@ -562,8 +506,6 @@
     if (!S.started) {
       buildGraph();
       S.started = true;
-      S.lastY = window.scrollY || window.pageYOffset || 0;
-      S.lastT = performance.now();
       S.nextBar = ctx.currentTime + 0.12;
       S.songBar = 0;
       const now = ctx.currentTime;
@@ -677,10 +619,6 @@
       ctx.suspend().catch(() => {});
     } else {
       if (!S.muted) ctx.resume().then(updateUI).catch(() => {});
-      S.lastY = window.scrollY || window.pageYOffset || 0;
-      S.lastT = performance.now();
-      S.vel = 0;
-      S.warp = 0;
       updateUI();
     }
   });
@@ -692,8 +630,6 @@
     const targets = Object.keys(SECTION_MODES).map((id) => document.getElementById(id)).filter(Boolean);
     if (!targets.length) return;
     sectionsBound = true;
-    let initial = true;
-    window.setTimeout(() => { initial = false; }, 900);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -703,7 +639,6 @@
         if (padFilter && ctx && S.started) {
           padFilter.frequency.setTargetAtTime(MODE_CUTOFF[mode] || 880, ctx.currentTime, 0.5);
         }
-        if (!initial) playSectionChime(mode);
       });
     }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
     targets.forEach((t) => io.observe(t));
@@ -757,7 +692,6 @@
         muted: S.muted,
         mode: S.mode,
         context: ctx ? ctx.state : "none",
-        warp: S.warp,
       };
     },
   };
