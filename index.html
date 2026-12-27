@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=23" />
   <noscript>
     <style>
       .intro { display: none !important; }
@@ -226,68 +226,146 @@
 
     <!-- My Gear -->
     <section class="section container" id="mygear">
-      <div class="section__head reveal">
-        <p class="eyebrow"><span class="eyebrow__line"></span>MY GEAR</p>
-        <h2 class="section__title">MY <span class="text-gradient">GEAR</span>.</h2>
-        <p class="section__sub">The hardware and daily drivers I use.</p>
-      </div>
-
-      <div class="set-groups reveal">
-        <div class="set-group">
-          <h3 class="set-group__title">SET UP</h3>
-          <div class="set-list">
-            <div class="set-item">
-              <svg class="set-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <div class="set-item__body">
-                <span class="set-item__name">i5-14400f</span>
-                <span class="set-item__meta">CPU</span>
-              </div>
-            </div>
-
-            <div class="set-item">
-              <svg class="set-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M15 9h3m-3 3h3m-3 3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <div class="set-item__body">
-                <span class="set-item__name">GTX 1660s</span>
-                <span class="set-item__meta">GPU</span>
-              </div>
-            </div>
-
-            <div class="set-item">
-              <svg class="set-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M6 10v4m4-4v4m4-4v4m4-4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <div class="set-item__body">
-                <span class="set-item__name">16gb</span>
-                <span class="set-item__meta">RAM</span>
-              </div>
-            </div>
-
-            <div class="set-item">
-              <svg class="set-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
-              <div class="set-item__body">
-                <span class="set-item__name">512gb</span>
-                <span class="set-item__meta">Storage</span>
-              </div>
-            </div>
-          </div>
+      <div class="gear-head reveal">
+        <div class="section__head">
+          <p class="eyebrow"><span class="eyebrow__line"></span>MY GEAR</p>
+          <h2 class="section__title">MY <span class="text-gradient">GEAR</span>.</h2>
+          <p class="section__sub">The hardware and daily drivers I use.</p>
         </div>
 
-        <div class="set-group">
-          <h3 class="set-group__title">PERIPHERALS</h3>
-          <div class="set-list">
-            <div class="set-item">
-              <svg class="set-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h1m3 0h1m3 0h1m3 0h1M6 14h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <div class="set-item__body">
-                <span class="set-item__name">Aula Win68he</span>
-                <span class="set-item__meta">Keyboard</span>
+        <div class="gear-status" aria-hidden="true">
+          <span class="gear-status__pulse"></span>
+          <div class="gear-status__cell">
+            <span class="gear-status__label">Rig status</span>
+            <span class="gear-status__value">Online</span>
+          </div>
+          <span class="gear-status__sep"></span>
+          <div class="gear-status__cell">
+            <span class="gear-status__label">Components</span>
+            <span class="gear-status__value">06 / 06</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gear-grid reveal">
+        <article class="gear-card">
+          <span class="gear-card__spot" aria-hidden="true"></span>
+
+          <header class="gear-card__head">
+            <span class="gear-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 2v4m5-4v4M9.5 18v4m5-4v4M2 9.5h4m-4 5h4m12-5h4m-4 5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <div class="gear-card__heading">
+              <h3 class="gear-card__title">SET UP</h3>
+              <p class="gear-card__sub">The rig behind everything</p>
+            </div>
+            <span class="gear-card__badge">PC</span>
+          </header>
+
+          <div class="gear-list">
+            <div class="gear-item">
+              <span class="gear-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <div class="gear-item__body">
+                <span class="gear-item__meta">CPU</span>
+                <span class="gear-item__name">i5-14400f</span>
               </div>
+              <span class="gear-item__index" aria-hidden="true">01</span>
             </div>
 
-            <div class="set-item">
-              <svg class="set-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <div class="set-item__body">
-                <span class="set-item__name">Attack Shark R3</span>
-                <span class="set-item__meta">Mouse</span>
+            <div class="gear-item">
+              <span class="gear-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M15 9h3m-3 3h3m-3 3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <div class="gear-item__body">
+                <span class="gear-item__meta">GPU</span>
+                <span class="gear-item__name">GTX 1660s</span>
               </div>
+              <span class="gear-item__index" aria-hidden="true">02</span>
             </div>
+
+            <div class="gear-item">
+              <span class="gear-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M6 10v4m4-4v4m4-4v4m4-4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <div class="gear-item__body">
+                <span class="gear-item__meta">RAM</span>
+                <span class="gear-item__name">16gb</span>
+              </div>
+              <span class="gear-item__index" aria-hidden="true">03</span>
+            </div>
+
+            <div class="gear-item">
+              <span class="gear-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <div class="gear-item__body">
+                <span class="gear-item__meta">Storage</span>
+                <span class="gear-item__name">512gb</span>
+              </div>
+              <span class="gear-item__index" aria-hidden="true">04</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="gear-card">
+          <span class="gear-card__spot" aria-hidden="true"></span>
+
+          <header class="gear-card__head">
+            <span class="gear-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M6 10h1m3 0h1m3 0h1m3 0h1M6 14h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <div class="gear-card__heading">
+              <h3 class="gear-card__title">PERIPHERALS</h3>
+              <p class="gear-card__sub">What sits on the desk</p>
+            </div>
+            <span class="gear-card__badge">DESK</span>
+          </header>
+
+          <div class="gear-list gear-list--stack">
+            <div class="gear-item">
+              <span class="gear-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h1m3 0h1m3 0h1m3 0h1M6 14h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <div class="gear-item__body">
+                <span class="gear-item__meta">Keyboard</span>
+                <span class="gear-item__name">Aula Win68he</span>
+              </div>
+              <span class="gear-item__index" aria-hidden="true">05</span>
+            </div>
+
+            <div class="gear-item">
+              <span class="gear-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <div class="gear-item__body">
+                <span class="gear-item__meta">Mouse</span>
+                <span class="gear-item__name">Attack Shark R3</span>
+              </div>
+              <span class="gear-item__index" aria-hidden="true">06</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="gear-ticker reveal" aria-hidden="true">
+        <div class="gear-ticker__track">
+          <div class="gear-ticker__group">
+            <span>i5-14400F</span><span class="gear-ticker__star">✦</span>
+            <span>GTX 1660S</span><span class="gear-ticker__star">✦</span>
+            <span>16GB RAM</span><span class="gear-ticker__star">✦</span>
+            <span>512GB STORAGE</span><span class="gear-ticker__star">✦</span>
+            <span>AULA WIN68HE</span><span class="gear-ticker__star">✦</span>
+            <span>ATTACK SHARK R3</span><span class="gear-ticker__star">✦</span>
+          </div>
+          <div class="gear-ticker__group">
+            <span>i5-14400F</span><span class="gear-ticker__star">✦</span>
+            <span>GTX 1660S</span><span class="gear-ticker__star">✦</span>
+            <span>16GB RAM</span><span class="gear-ticker__star">✦</span>
+            <span>512GB STORAGE</span><span class="gear-ticker__star">✦</span>
+            <span>AULA WIN68HE</span><span class="gear-ticker__star">✦</span>
+            <span>ATTACK SHARK R3</span><span class="gear-ticker__star">✦</span>
           </div>
         </div>
       </div>
@@ -300,6 +378,6 @@
   </button>
 
   <script src="bg3d.js?v=1"></script>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

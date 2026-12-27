@@ -353,6 +353,55 @@
     tryAutoPlay();
   }
 
+  // ---------- My Gear: cursor spotlight + subtle 3D tilt ----------
+  const gearCards = Array.from(document.querySelectorAll(".gear-card"));
+
+  if (gearCards.length && !prefersReduced) {
+    gearCards.forEach((card) => {
+      let frame = 0;
+
+      const applyPointer = (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+        card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+        card.style.setProperty("--ry", `${((px - 0.5) * 5).toFixed(2)}deg`);
+        card.style.setProperty("--rx", `${((0.5 - py) * 5).toFixed(2)}deg`);
+      };
+
+      // Per-item cursor spotlight
+      card.querySelectorAll(".gear-item").forEach((item) => {
+        item.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch") return;
+          const r = item.getBoundingClientRect();
+          item.style.setProperty("--ix", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+          item.style.setProperty("--iy", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+        });
+      });
+
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        card.classList.add("is-hovered");
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          applyPointer(e);
+        });
+      });
+
+      card.addEventListener("pointerleave", () => {
+        if (frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        card.classList.remove("is-hovered");
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
   // ---------- Contact form (mailto fallback) ----------
   const form = document.getElementById("contact-form");
   const note = document.getElementById("form-note");
