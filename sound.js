@@ -503,6 +503,15 @@
 
   function start() {
     if (!ensureContext()) return;
+    if (!ctx.onstatechange) {
+      ctx.onstatechange = () => {
+        if (ctx.state === "running") {
+          disarmUnlock();
+          maybeWelcome();
+        }
+        updateUI();
+      };
+    }
     if (!S.started) {
       buildGraph();
       S.started = true;
@@ -513,12 +522,20 @@
       master.gain.linearRampToValueAtTime(targetGain(), now + 2.4);
       S.timer = window.setInterval(tick, 100);
       tick();
-      disarmUnlock();
       maybeWelcome();
     }
     if (ctx.state === "suspended" && !document.hidden) {
-      ctx.resume().then(updateUI).catch(() => {});
-    } else {
+      // Browser blocked autoplay: resume() stays pending until the first gesture (or succeeds if allowed)
+      ctx.resume().then(() => {
+        if (ctx.state === "running") {
+          disarmUnlock();
+          maybeWelcome();
+        }
+        updateUI();
+      }).catch(() => {});
+    } else if (ctx.state === "running") {
+      disarmUnlock();
+      maybeWelcome();
       updateUI();
     }
     window.setTimeout(updateUI, 60);
@@ -550,23 +567,33 @@
     if (S.muted) {
       setMuted(false);
       playToggleOn();
-    } else {
-      setMuted(true);
+      return;
     }
-    if (ctx && ctx.state === "suspended" && !document.hidden) ctx.resume().then(updateUI).catch(() => {});
+    if (ctx && ctx.state !== "running") {
+      // Autoplay was blocked, so this click is the gesture that starts the music
+      start();
+      playToggleOn();
+      return;
+    }
+    setMuted(true);
   }
 
-  // First gesture unlocks audio and fades the soundscape in
+  // First gesture unlocks audio when the browser blocked autoplay
+  const UNLOCK_EVENTS = ["pointerdown", "keydown", "touchstart", "wheel"];
+  let unlockArmed = false;
   function disarmUnlock() {
+    if (!unlockArmed) return;
+    unlockArmed = false;
     UNLOCK_EVENTS.forEach((evt) => document.removeEventListener(evt, unlock));
   }
   function unlock() {
     start();
   }
-  const UNLOCK_EVENTS = ["pointerdown", "keydown", "touchstart", "wheel"];
-  const armUnlock = () => {
-    if (!S.started) UNLOCK_EVENTS.forEach((evt) => document.addEventListener(evt, unlock, { passive: true }));
-  };
+  function armUnlock() {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    UNLOCK_EVENTS.forEach((evt) => document.addEventListener(evt, unlock, { passive: true }));
+  }
 
   // ---------- Header sound button (single click = stop / continue) ----------
   if (soundBtn) {
@@ -698,7 +725,10 @@
 
   // ---------- Boot ----------
   updateUI();
-  armUnlock();
   bindSections();
+  armUnlock();
+  // Try to start immediately on page open. If the browser blocks autoplay,
+  // the unlock listeners above resume it on the first click / key / touch / scroll.
+  if (!prefs.muted) start();
 })();
 
