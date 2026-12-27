@@ -6,7 +6,8 @@
  *   - scrolling speeds up a warp wind and opens the filters (pairs with bg3d.js)
  *   - the pointer gently pans the mix
  *   - hover ticks, click chimes, section transitions and a welcome arpeggio
- * No audio files, no libraries. Volume + mute are remembered in localStorage.
+ * No audio files, no libraries. One click on the speaker stops the music,
+ * another click continues it — the on/off choice is remembered in localStorage.
  */
 (() => {
   "use strict";
@@ -17,9 +18,6 @@
   // ---------- DOM hooks ----------
   const soundWrap = document.getElementById("soundWrap");
   const soundBtn = document.getElementById("soundBtn");
-  const volumeRange = document.getElementById("volumeRange");
-  const volumeValue = document.getElementById("volumeValue");
-  const volumeMute = document.getElementById("volumeMute");
 
   // ---------- Small helpers ----------
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -29,13 +27,11 @@
 
   // ---------- Preferences ----------
   const STORE_KEY = "lezyy-sound-v1";
-  const prefs = { volume: 0.65, muted: false };
+  const DEFAULT_VOLUME = 0.65;
+  const prefs = { muted: false };
   try {
     const saved = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null");
-    if (saved && typeof saved === "object") {
-      if (typeof saved.volume === "number" && isFinite(saved.volume)) prefs.volume = clamp(saved.volume, 0, 1);
-      if (typeof saved.muted === "boolean") prefs.muted = saved.muted;
-    }
+    if (saved && typeof saved === "object" && typeof saved.muted === "boolean") prefs.muted = saved.muted;
   } catch (err) { /* storage blocked */ }
 
   let saveTimer = 0;
@@ -106,7 +102,6 @@
   const S = {
     started: false,
     mode: "hero",
-    volume: prefs.volume,
     muted: prefs.muted,
     timer: 0,
     nextBar: 0,
@@ -120,9 +115,7 @@
     hoverAt: 0,
     introReady: false,
     welcomePlayed: false,
-    mutedAt: 0,
   };
-  let lastVolume = S.volume > 0.02 ? S.volume : 0.62;
 
   // Web Audio nodes (created on first start)
   let master, musicBus, scenePan, sfxBus, analyser, levelData;
@@ -133,8 +126,8 @@
   let sfxDelay, sfxVerb;
 
   // ---------- Gain helpers ----------
-  const targetGain = () => (S.muted ? 0 : Math.pow(S.volume, 1.45) * MASTER_SCALE);
-  const audible = () => S.started && !!ctx && ctx.state === "running" && !S.muted && S.volume > 0.001;
+  const targetGain = () => (S.muted ? 0 : Math.pow(DEFAULT_VOLUME, 1.45) * MASTER_SCALE);
+  const audible = () => S.started && !!ctx && ctx.state === "running" && !S.muted;
 
   const ensureContext = () => {
     if (ctx) return true;
@@ -489,8 +482,8 @@
     } else if (el.id === "back-to-top") {
       chime(midiToFreq(81), t, 0.04, 0.3, "sine", 0.4);
       chime(midiToFreq(74), t + 0.06, 0.045, 0.36, "sine", 0.4);
-    } else if (cls.contains("sound") || cls.contains("volume-pop__mute")) {
-      // handled by the sound controls themselves
+    } else if (cls.contains("sound")) {
+      // handled by the sound button itself
     } else {
       chime(midiToFreq(81), t, 0.045, 0.28, "triangle", 0.3);
       chime(midiToFreq(86), t + 0.05, 0.036, 0.36, "sine", 0.3);
@@ -502,11 +495,6 @@
     const t = ctx.currentTime + 0.01;
     chime(midiToFreq(74), t, 0.045, 0.3, "sine", 0.4);
     chime(midiToFreq(81), t + 0.07, 0.04, 0.45, "sine", 0.4);
-  }
-
-  function playVolumeTick(v) {
-    if (!ctx || !S.started || S.muted) return;
-    chime(520 + v * 900, ctx.currentTime + 0.004, 0.02, 0.06, "sine", 0);
   }
 
   function playWelcome() {
@@ -561,32 +549,12 @@
   }
 
   // ---------- Start / controls ----------
-  const setPopOpen = (open) => {
-    if (soundWrap) soundWrap.classList.toggle("open", open);
-    if (soundBtn) soundBtn.setAttribute("aria-expanded", String(open));
-  };
-
   function updateUI() {
-    const pct = Math.round(S.volume * 100);
-    if (soundBtn) {
-      const on = audible();
-      soundBtn.classList.toggle("is-off", !on);
-      soundBtn.setAttribute("aria-pressed", String(on));
-      soundBtn.setAttribute("aria-label", S.muted ? "Unmute sound" : "Sound volume");
-    }
-    if (volumeRange) {
-      if (document.activeElement !== volumeRange) volumeRange.value = String(S.volume);
-      volumeRange.style.setProperty("--vol", `${pct}%`);
-      volumeRange.setAttribute("aria-valuenow", String(S.volume));
-      volumeRange.setAttribute("aria-valuetext", `${pct}%`);
-    }
-    if (volumeValue) volumeValue.textContent = `${pct}%`;
-    if (volumeMute) {
-      const off = S.muted || S.volume === 0;
-      volumeMute.classList.toggle("is-muted", off);
-      volumeMute.setAttribute("aria-pressed", String(off));
-      volumeMute.setAttribute("aria-label", off ? "Unmute" : "Mute");
-    }
+    if (!soundBtn) return;
+    const on = audible();
+    soundBtn.classList.toggle("is-off", !on);
+    soundBtn.setAttribute("aria-pressed", String(on));
+    soundBtn.setAttribute("aria-label", on ? "Stop music" : "Continue music");
   }
 
   function start() {
@@ -620,25 +588,30 @@
     savePrefs();
     if (ctx && S.started) {
       if (!S.muted && ctx.state === "suspended" && !document.hidden) ctx.resume().then(updateUI).catch(() => {});
-      master.gain.setTargetAtTime(targetGain(), ctx.currentTime, 0.06);
+      master.gain.setTargetAtTime(targetGain(), ctx.currentTime, S.muted ? 0.05 : 0.08);
     }
     updateUI();
   }
 
-  function setVolume(v) {
-    S.volume = clamp(Number(v) || 0, 0, 1);
-    if (S.volume > 0.02) lastVolume = S.volume;
-    prefs.volume = S.volume;
-    if (S.volume > 0.001 && S.muted) {
-      S.muted = false;
-      prefs.muted = false;
+  // One click stops the music, the next click continues it
+  function toggle() {
+    if (!S.started) {
+      if (S.muted) {
+        S.muted = false;
+        prefs.muted = false;
+        savePrefs();
+      }
+      start();
+      updateUI();
+      return;
     }
-    savePrefs();
-    if (ctx && S.started) {
-      if (ctx.state === "suspended" && !document.hidden) ctx.resume().then(updateUI).catch(() => {});
-      master.gain.setTargetAtTime(targetGain(), ctx.currentTime, 0.05);
+    if (S.muted) {
+      setMuted(false);
+      playToggleOn();
+    } else {
+      setMuted(true);
     }
-    updateUI();
+    if (ctx && ctx.state === "suspended" && !document.hidden) ctx.resume().then(updateUI).catch(() => {});
   }
 
   // First gesture unlocks audio and fades the soundscape in
@@ -653,58 +626,15 @@
     if (!S.started) UNLOCK_EVENTS.forEach((evt) => document.addEventListener(evt, unlock, { passive: true }));
   };
 
-  // ---------- Header controls ----------
+  // ---------- Header sound button (single click = stop / continue) ----------
   if (soundBtn) {
-    soundBtn.addEventListener("click", () => {
-      const isOpen = !!(soundWrap && soundWrap.classList.contains("open"));
-      if (!S.started) start();
-      if (S.volume < 0.001) setVolume(lastVolume);
-      if (S.muted) {
-        setMuted(false);
-        playToggleOn();
-      }
-      if (ctx && ctx.state === "suspended" && !document.hidden) ctx.resume().then(updateUI).catch(() => {});
-      setPopOpen(!isOpen);
-      updateUI();
+    soundBtn.addEventListener("click", toggle);
+    // The speaker's own pointer/key events are handled by toggle(), not by the first-gesture unlock
+    soundBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+    soundBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") e.stopPropagation();
     });
   }
-
-  if (volumeRange) {
-    volumeRange.addEventListener("input", () => {
-      if (!S.started) start();
-      setVolume(volumeRange.value);
-      const now = performance.now();
-      if (now - S.hoverAt > 50) {
-        S.hoverAt = now;
-        playVolumeTick(S.volume);
-      }
-    });
-  }
-
-  if (volumeMute) {
-    volumeMute.addEventListener("click", () => {
-      if (!S.started) start();
-      const off = S.muted || S.volume < 0.001;
-      if (off) {
-        if (S.volume < 0.001) setVolume(lastVolume);
-        setMuted(false);
-        playToggleOn();
-      } else {
-        setMuted(true);
-      }
-    });
-  }
-
-  document.addEventListener("click", (e) => {
-    if (soundWrap && soundWrap.classList.contains("open") && !soundWrap.contains(e.target)) setPopOpen(false);
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && soundWrap && soundWrap.classList.contains("open")) {
-      setPopOpen(false);
-      if (soundBtn) soundBtn.focus();
-    }
-  });
 
   // ---------- UI sound effects (delegated) ----------
   const HOVER_SEL = "a, button, .gear-card, .gear-item, .community-card";
@@ -809,9 +739,8 @@
 
   // ---------- Public API ----------
   window.LezyySound = {
+    toggle,
     start,
-    setVolume,
-    setMuted,
     getLevel() {
       if (!analyser || !S.started) return 0;
       analyser.getByteTimeDomainData(levelData);
@@ -826,7 +755,6 @@
       return {
         started: S.started,
         muted: S.muted,
-        volume: S.volume,
         mode: S.mode,
         context: ctx ? ctx.state : "none",
         warp: S.warp,
