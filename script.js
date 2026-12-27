@@ -10,6 +10,79 @@
 (() => {
   "use strict";
 
+  // ---------- Cinematic intro ----------
+  const root = document.documentElement;
+  const intro = document.getElementById("intro");
+  const introCount = document.getElementById("intro-count");
+  const introReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // "WELCOME" decodes from scrambled glyphs once the intro opens
+  const startWelcomeScramble = () => {
+    const el = document.querySelector(".hero__eyebrow .eyebrow__text");
+    if (!el || introReduced) return;
+    const target = el.dataset.text || el.textContent.trim();
+    if (!target) return;
+    const glyphs = "ABCDEFGHJKLMNPQRSTUVWXYZ#%&@$<>/";
+    let tick = 0;
+    el.classList.add("is-decoding");
+    const timer = window.setInterval(() => {
+      tick += 1;
+      let out = "";
+      let done = true;
+      for (let i = 0; i < target.length; i++) {
+        if (tick >= 4 + i * 2) {
+          out += target[i];
+        } else if (target[i] === " ") {
+          out += " ";
+        } else {
+          out += glyphs[Math.floor(Math.random() * glyphs.length)];
+          done = false;
+        }
+      }
+      el.textContent = out;
+      if (done) {
+        window.clearInterval(timer);
+        el.textContent = target;
+        el.classList.remove("is-decoding");
+        el.classList.add("is-decoded");
+      }
+    }, 48);
+  };
+
+  const finishIntro = () => {
+    if (!root.classList.contains("intro-pending")) return;
+    root.classList.remove("intro-pending");
+    root.classList.add("intro-ready");
+    if (intro) {
+      intro.classList.add("is-done");
+      window.setTimeout(() => intro.remove(), 1500);
+    }
+    startWelcomeScramble();
+  };
+
+  if (!intro || introReduced) {
+    finishIntro();
+  } else {
+    const INTRO_MS = 1250;
+    let startedAt = null;
+    const tickIntro = (now) => {
+      if (startedAt === null) startedAt = now;
+      const p = Math.min(1, (now - startedAt) / INTRO_MS);
+      // ease-out cubic to match the loading bar feel
+      const eased = 1 - Math.pow(1 - p, 3);
+      if (introCount) introCount.textContent = String(Math.round(eased * 100)).padStart(2, "0");
+      if (p < 1) {
+        requestAnimationFrame(tickIntro);
+      } else {
+        window.setTimeout(finishIntro, 160);
+      }
+    };
+    requestAnimationFrame(tickIntro);
+    // Failsafe: never leave the site hidden if something goes wrong
+    window.setTimeout(finishIntro, 3500);
+    window.addEventListener("pagehide", finishIntro);
+  }
+
   const header = document.getElementById("site-header");
   const toggle = document.getElementById("nav-toggle");
   const menu = document.getElementById("nav-menu");

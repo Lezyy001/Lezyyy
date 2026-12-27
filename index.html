@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="intro-pending">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,9 +10,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+  <noscript>
+    <style>
+      .intro { display: none !important; }
+      .intro-pending .hero__content > *,
+      .intro-pending .hero__visual,
+      .intro-pending .site-header { opacity: 1 !important; transform: none !important; }
+      html.intro-pending, html.intro-pending body { overflow: visible !important; }
+    </style>
+  </noscript>
 </head>
 <body>
+  <!-- Cinematic intro -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__shutter intro__shutter--top"></div>
+    <div class="intro__shutter intro__shutter--bottom"></div>
+    <div class="intro__grid"></div>
+    <div class="intro__glow"></div>
+    <div class="intro__content">
+      <div class="intro__logo-wrap">
+        <span class="intro__ring"></span>
+        <img class="intro__logo" src="pixel_art_l_logo_transparent.png" alt="" />
+      </div>
+      <div class="intro__word">
+        <span style="--i:0">L</span><span style="--i:1">E</span><span style="--i:2">Z</span><span style="--i:3">Y</span><span style="--i:4">Y</span>
+      </div>
+      <div class="intro__bar"><span class="intro__bar-fill"></span></div>
+      <div class="intro__meta">
+        <span class="intro__tag">LOADING</span>
+        <span class="intro__count"><span id="intro-count">00</span>%</span>
+      </div>
+    </div>
+    <div class="intro__beam"></div>
+  </div>
+
+  <!-- 3D space background (warp stars, nebula, wireframe solids) -->
+  <canvas class="bg-3d" id="bg-3d" aria-hidden="true"></canvas>
+
   <!-- Ambient background glow -->
   <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
@@ -33,6 +68,7 @@
       <ul class="nav__menu" id="nav-menu">
         <li><a class="nav__link" href="#aboutme">ABOUT ME</a></li>
         <li><a class="nav__link" href="#method">METHOD</a></li>
+        <li><a class="nav__link" href="#community">COMMUNITY</a></li>
         <li><a class="nav__link" href="#mygear">MY GEAR</a></li>
         <li class="nav__menu-cta">
           <a class="btn btn--small btn--primary" href="#">Support</a>
@@ -49,10 +85,15 @@
       <div class="hero__content">
         <p class="eyebrow hero__eyebrow">
           <span class="eyebrow__line"></span>
-          WELCOME
+          <span class="eyebrow__text" data-text="WELCOME">WELCOME</span>
         </p>
-        <h1 class="hero__title">
-          HELLO EVERYONE I'M <span class="text-gradient">LEZYY</span><span class="hero__wave" aria-hidden="true">.</span>
+        <h1 class="hero__title" aria-label="HELLO EVERYONE I'M LEZYY.">
+          <span class="hero__title-line" aria-hidden="true">
+            <span class="hero__word" style="--i:0">HELLO</span>
+            <span class="hero__word" style="--i:1">EVERYONE</span>
+            <span class="hero__word" style="--i:2">I'M</span>
+            <span class="hero__word text-gradient" style="--i:3">LEZYY</span><span class="hero__wave hero__word" style="--i:4">.</span>
+          </span>
         </h1>
         <p class="hero__lead hero__quote">
           Born with nothing, chasing nothing, fearing nothing. Whatever comes, let it come. Whatever leaves, let it go.
@@ -65,19 +106,19 @@
         </div>
 
         <div class="hero__socials" aria-label="Social links">
-          <a class="social-link" href="https://www.facebook.com/lezyy.19Dec/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <a class="social-link" data-tooltip="Facebook" href="https://www.facebook.com/lezyy.19Dec/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
           </a>
-          <a class="social-link" href="https://www.tiktok.com/@urfav_lezyy" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <a class="social-link" data-tooltip="TikTok" href="https://www.tiktok.com/@urfav_lezyy" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M19 7.5a4.5 4.5 0 0 1-3.3-1.43V15a6 6 0 1 1-6-6c.34 0 .67.03 1 .08v2.98a3.03 3.03 0 0 0-1-.17 3 3 0 1 0 3 3V2h3a4.5 4.5 0 0 0 3.3 3.5V7.5Z"/></svg>
           </a>
-          <a class="social-link" href="https://www.instagram.com/lezyy.xyz" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <a class="social-link" data-tooltip="Instagram" href="https://www.instagram.com/lezyy.xyz" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm11.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
           </a>
-          <a class="social-link" href="https://t.me/whotfislezyy" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <a class="social-link" data-tooltip="Telegram" href="https://t.me/whotfislezyy" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M21.8 4.6 2.9 11.9c-1.3.5-1.3 1.3-.2 1.7l4.8 1.5 1.9 5.8c.2.6.1.8.8.8.5 0 .8-.2 1.1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.4ZM8.5 14.7l9.9-6.2c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.2-1.9-4.6Z"/></svg>
           </a>
-          <a class="social-link" href="https://discord.com/users/851394080130203678" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+          <a class="social-link" data-tooltip="Discord" href="https://discord.com/users/851394080130203678" target="_blank" rel="noopener noreferrer" aria-label="Discord">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
           </a>
         </div>
@@ -108,6 +149,78 @@
             loading="lazy"
           ></iframe>
         </div>
+      </div>
+    </section>
+
+
+    <!-- Community -->
+    <section class="section container" id="community">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span>COMMUNITY</p>
+        <h2 class="section__title">JOIN THE <span class="text-gradient">COMMUNITY</span>.</h2>
+        <p class="section__sub">Two servers, one community — pick your side and jump in.</p>
+      </div>
+
+      <div class="community-grid reveal">
+        <article class="community-card">
+          <span class="community-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          </span>
+          <div class="community-card__body">
+          <h3 class="community-card__title">ASCENDANT LZ</h3>
+          <p class="community-card__desc">Where gamers squad up, unwind and have fun. Drop in, find a team, share a laugh and stay for the good vibes — everyone has a seat here.</p>
+
+          <div class="community-card__rows">
+            <div class="community-row">
+              <span class="community-row__label">Discord</span>
+              <span class="community-row__text">Official Ascendant LZ server</span>
+            </div>
+            <div class="community-row">
+              <span class="community-row__label">Chat</span>
+              <span class="community-row__text">Talk with the community in real time</span>
+            </div>
+            <div class="community-row">
+              <span class="community-row__label">Free</span>
+              <span class="community-row__text">100% free to join — everyone is welcome</span>
+            </div>
+          </div>
+
+          <a class="community-card__cta" href="https://discord.gg/HQwjeySxc" target="_blank" rel="noopener noreferrer">
+            JOIN ASCENDANT LZ
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          </div>
+        </article>
+
+        <article class="community-card">
+          <span class="community-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          </span>
+          <div class="community-card__body">
+          <h3 class="community-card__title">JEJE COMMUNITY</h3>
+          <p class="community-card__desc">The JEJEMETHOD community — share your edits, ask questions and get help from people who actually use the same tools. Everyone is welcome.</p>
+
+          <div class="community-card__rows">
+            <div class="community-row">
+              <span class="community-row__label">Discord</span>
+              <span class="community-row__text">Official JeJe Community server</span>
+            </div>
+            <div class="community-row">
+              <span class="community-row__label">Help</span>
+              <span class="community-row__text">Ask questions and share your edits</span>
+            </div>
+            <div class="community-row">
+              <span class="community-row__label">Free</span>
+              <span class="community-row__text">100% free to join — no invite needed</span>
+            </div>
+          </div>
+
+          <a class="community-card__cta" href="https://discord.gg/URs7pfZtr" target="_blank" rel="noopener noreferrer">
+            JOIN JEJE COMMUNITY
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -179,12 +292,14 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">
     <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
-  <script src="script.js?v=4"></script>
+  <script src="bg3d.js?v=1"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
